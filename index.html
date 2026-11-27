@@ -4,9 +4,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
   <meta content="yes" name="apple-mobile-web-app-capable"/>
-  <meta content="#EFECE8" name="theme-color"/>
-  <meta content="PT Studio" name="apple-mobile-web-app-title"/>
-  <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="#F1EEEA" name="theme-color"/>
   <title>
    PT Studio · Tracker
   </title>
@@ -670,354 +668,6 @@ body.has-active-workout{padding-bottom:calc(180px + env(safe-area-inset-bottom))
 @media(min-width:720px){.training-sheet{height:94dvh!important;max-height:94dvh!important;border-radius:26px!important}.training-rest-dock{max-width:740px;bottom:3dvh;border-radius:0 0 26px 26px}.active-workout-banner{bottom:94px}}
 @media(max-width:370px){.training-rest-time{font-size:21px!important}.training-rest-actions{gap:4px}.training-rest-btn{min-width:38px;padding:11px 6px}.active-workout-time{font-size:12px;padding:9px}}
 
-
-/* PT Studio V7 — compact sizing, UI-only changes.
-   Do not alter localStorage schemas or training/timer/invoice logic. */
-:root{--v7-compact:1}
-body{font-size:14px;padding-bottom:calc(85px + env(safe-area-inset-bottom))}
-.wrap{padding:17px 14px;max-width:700px}
-.top{margin:5px 0 17px;gap:8px}
-.top>.row{gap:8px}
-.eyebrow{font-size:10px;letter-spacing:1.7px}
-.h1{font-size:27px;letter-spacing:-.8px;margin:4px 0}
-.sub,.hint{font-size:12px}
-.tiny{font-size:11px}
-.card{border-radius:17px;padding:14px;box-shadow:0 7px 22px rgba(46,32,19,.06)}
-.stack{gap:9px}
-.hero{border-radius:20px;padding:18px;margin-bottom:17px}
-.hero .amount{font-size:34px;letter-spacing:-1.6px;margin:6px 0}
-.section-head{margin:18px 0 10px}
-.section-head h2{font-size:16px}
-.btn{padding:11px 14px;border-radius:12px;font-size:13px}
-.btn.small{padding:8px 10px;font-size:11px}
-.btn.text{font-size:12px}
-.chip{padding:7px 10px;font-size:11px}
-.header-icon-btn{width:41px!important;min-width:41px!important;max-width:41px!important;height:41px!important;min-height:41px!important;flex-basis:41px!important;border-radius:12px!important}
-.header-icon-btn svg{width:17px!important;height:17px!important;max-width:17px!important;max-height:17px!important}
-.month-controls{gap:6px}
-.month-picker{min-height:38px;padding:8px 9px}
-.today-btn{min-height:38px;padding:8px 10px;font-size:11px;border-radius:10px}
-#icsBtn{font-size:10.5px;max-width:49%;padding:9px 10px}
-.days{gap:7px;min-height:94px;padding:5px 1px 10px}
-.days .day{min-width:57px;width:57px;height:81px;border-radius:16px;padding:8px 4px;gap:4px}
-.days .day b{font-size:19px}
-.days .day small{font-size:10px}
-.avatar,.lib-symbol{height:40px;width:40px;min-width:40px;border-radius:12px;font-size:13px}
-.ap-card{gap:10px}
-.ap-card h3{font-size:15px;margin:2px 0}
-.link{font-size:11px;padding:3px 0}
-.status{font-size:11px;padding:9px 10px;border-radius:10px;min-height:40px}
-.appointment-help{font-size:10px;padding:10px 0 4px}
-.nav{padding:6px 10px calc(7px + env(safe-area-inset-bottom))}
-.nav-two-tabs{gap:9px;max-width:430px}
-.nav-two-tabs .tab{min-height:51px;padding:6px 12px;gap:2px;border-radius:13px}
-.nav-two-tabs .tab .ico{font-size:19px;min-height:22px}
-.nav-two-tabs .tab>span:last-child{font-size:11px}
-.active-workout-banner{bottom:calc(70px + env(safe-area-inset-bottom));border-radius:18px;width:min(700px,calc(100% - 20px));padding:4px}
-.active-workout-resume{min-height:52px;padding:6px;gap:10px}
-.active-workout-arrow{min-width:38px;height:38px;font-size:23px}
-.active-workout-main{gap:3px}
-.active-workout-main strong{font-size:12px}
-.active-workout-main small{font-size:11px}
-.active-workout-time{font-size:12px;padding:8px 10px}
-body.has-active-workout{padding-bottom:calc(149px + env(safe-area-inset-bottom))}
-.field{border-radius:10px;padding:11px;font-size:16px} /* Prevent iOS Safari input auto-zoom */
-.flabel{font-size:11px;margin-bottom:5px}
-.sheet{padding:17px 14px calc(22px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
-.sheethead{top:-17px;padding:6px 0 13px}
-.sheethead h2{font-size:17px}
-.notice{font-size:11px;padding:10px}
-.formgrid,.kpi{gap:9px}
-#billing #openItems .card{gap:10px;padding:11px 12px;border-radius:14px}
-#billing #openItems .card strong{font-size:13px}
-#billing #openItems .card .check{width:20px;height:20px}
-.library-item{gap:8px;padding:10px 0}
-.spark{font-size:10px}
-.breakdown-sheet{border-radius:22px 22px 0 0;padding:18px 14px calc(22px + env(safe-area-inset-bottom))}
-.breakdown-head{padding-bottom:13px}
-.breakdown-head h2{font-size:20px}
-.breakdown-close{width:39px;height:39px;font-size:23px}
-.breakdown-summary{padding:15px;border-radius:18px;margin-bottom:14px}
-.breakdown-summary .breakdown-amount{font-size:28px;margin:5px 0 12px}
-.breakdown-chip{font-size:10px;padding:6px 9px}
-.breakdown-section-header strong{font-size:13px}
-.breakdown-client{border-radius:15px;margin-bottom:8px}
-.breakdown-client summary{gap:9px;padding:10px 12px;min-height:58px}
-.breakdown-avatar{width:36px;height:36px;border-radius:11px;font-size:12px}
-.breakdown-client-meta strong{font-size:13px}
-.breakdown-client-meta small{font-size:10px}
-.breakdown-client-total{font-size:14px}
-.breakdown-position{padding:8px 0}
-.breakdown-go{margin-top:14px;font-size:12px;padding:12px;border-radius:13px;min-height:44px}
-/* Workout overlay: reduce visual density without compromising editing controls. */
-.training-shell{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
-.training-topbar{padding:11px 13px 10px}
-.training-top-title{padding:0 9px}
-.training-screen-title{font-size:16px}
-.training-screen-sub{font-size:10.5px}
-.training-circle-btn{width:43px;height:43px;font-size:24px}
-.training-top-actions{gap:7px}
-.training-stop-btn{min-width:93px;padding:11px 12px;font-size:13px;border-radius:14px;min-height:43px}
-.training-stats-card{padding:10px 4px 9px}
-.training-stat{padding:5px 7px;gap:4px}
-.training-stat span{font-size:10px}
-.training-stat strong{font-size:16px}
-.training-toolbar{padding:13px 14px;gap:9px}
-.training-client{font-size:19px}
-.training-helper{font-size:11px;margin-top:3px}
-.training-stack{padding:0 13px 19px!important;gap:15px}
-.training-ex-header{gap:9px;margin-bottom:11px}
-.training-ex-main{gap:9px}
-.training-ex-avatar{width:41px;height:41px;font-size:17px}
-.training-ex-avatar.emoji{font-size:22px}
-.training-ex-name{font-size:16px}
-.training-ex-subline{gap:6px;margin-top:8px}
-.training-chip{padding:9px 11px;border-radius:12px;font-size:12px;gap:6px;min-height:41px}
-.training-chip small{font-size:14px}
-.training-menu{width:31px;height:33px;font-size:24px}
-.training-util{gap:4px}
-.training-util button{border-radius:9px;padding:8px;font-size:12px;min-width:33px;min-height:36px}
-.training-variant{font-size:13px;margin:0 0 11px 2px;gap:6px}
-.training-variant small{font-size:11px}
-.hevy-grid-head,.hevy-grid-row{grid-template-columns:39px minmax(0,1.16fr) minmax(0,.92fr) minmax(0,.92fr) 45px;gap:6px}
-.hevy-grid-head{font-size:10px;padding-bottom:8px}
-.hevy-grid-row{margin-bottom:7px}
-.hevy-set-no,.hevy-prev,.hevy-input,.hevy-check{min-height:44px;border-radius:12px}
-.hevy-set-no{font-size:16px}
-.hevy-prev{padding:0 2px;font-size:12px}
-.hevy-input{font-size:16px;padding:0 5px;border-width:1.5px}
-.hevy-check{font-size:22px}
-.hevy-grid-row.done{border-radius:12px;padding:4px 5px}
-.training-set-add{padding:13px 14px;font-size:15px;border-radius:14px;min-height:46px;margin-top:5px}
-.training-add-exercise{padding:13px 14px;font-size:14px;border-radius:14px;min-height:46px;margin:0 13px 19px}
-.training-shell.rest-dock-visible{padding-bottom:calc(139px + env(safe-area-inset-bottom))}
-.training-shell.rest-dock-collapsed{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-.training-rest-handle{height:12px}
-.training-rest-progress{margin:0 1px 6px}
-.training-rest-row{min-height:52px;gap:5px}
-.training-rest-time{font-size:22px!important}
-.training-rest-compact-info span{font-size:10px}
-.training-rest-actions{gap:5px}
-.training-rest-btn{padding:10px 7px;min-height:41px;min-width:44px;max-width:54px;font-size:12px;border-radius:10px}
-.training-rest-collapse{width:31px;height:42px;font-size:23px}
-.training-rest-mini{min-height:44px;border-radius:13px;font-size:12px;padding:7px 12px}
-.training-rest-mini strong{font-size:14px}
-.timer-sheet{border-radius:28px 28px 0 0;min-height:86dvh;padding:15px 14px calc(24px + env(safe-area-inset-bottom))}
-.timer-handle{width:65px;height:6px;margin-bottom:13px}
-.timer-topbar{margin-bottom:12px}
-.timer-tabs{margin:7px auto 18px;padding:5px}
-.timer-tab{font-size:15px;padding:12px 8px;min-height:44px}
-.timer-ring-wrap{padding:12px 0 18px}
-.timer-ring{width:min(69vw,480px);border-width:11px}
-.timer-ring-value{font-size:clamp(48px,10vw,82px);letter-spacing:-2px}
-.timer-actions-main{gap:12px;max-width:550px}
-.timer-side-btn,.timer-start-btn{min-height:78px;font-size:18px}
-@media(max-width:370px){
- .wrap{padding-left:11px;padding-right:11px}
- .days .day{min-width:53px;width:53px}
- #icsBtn{font-size:9px;padding:8px}
- .training-toolbar{padding-left:11px;padding-right:11px}
- .training-stack{padding-left:10px!important;padding-right:10px!important}
- .hevy-grid-head,.hevy-grid-row{grid-template-columns:35px minmax(0,1fr) minmax(0,.85fr) minmax(0,.85fr) 42px;gap:5px}
- .training-ex-avatar{width:38px;height:38px}
- .training-chip{padding:8px}
- .training-ex-name{font-size:15px}
-}
-@media(min-width:720px){
- .training-rest-dock{max-width:700px}
- .training-sheet{border-radius:22px!important}
-}
-@media print{body{font-size:14px!important}}
-
-
-/* ======================================================================
-   PT Studio V8 · Walnut 60 / Brushed Silver 30 / Electric Teal 10
-   Refines only styling. No changes to saved data or application actions.
-   ====================================================================== */
-:root{
- --walnut:#6B4A33;
- --walnut-deep:#422C20;
- --walnut-soft:#805D46;
- --silver:#C9CCD0;
- --silver-soft:#E9EBED;
- --silver-deep:#AEB3B9;
- --teal:#00C2B8;
- --teal-deep:#008F88;
- --teal-soft:#D9F5F1;
- --bg:#EFECE8;
- --surface:#F6F5F3;
- --graphite:#3E2C21;
- --muted:#7F7770;
- --border:#D5D1CE;
- --mist:#C9CCD0;
- --coral:#00C2B8;
- --pink:#E1F7F3;
-}
-html{min-height:100%;background:#EFECE8;color-scheme:light;overflow-x:hidden}
-body{
- min-height:100vh;
- min-height:100dvh;
- overflow-x:hidden;
- background:#EFECE8;
- color:var(--walnut-deep);
- -webkit-font-smoothing:antialiased;
-}
-body:before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#EFECE8;pointer-events:none;z-index:0}
-.view.active{min-height:100vh;min-height:100dvh;position:relative;background:#EFECE8}
-.view.active>.wrap{position:relative;isolation:isolate}
-/* A subtle warm header, without an abrupt beige-to-white cutoff. */
-#calendar .wrap:before,#billing .wrap:before{
- content:"";position:absolute;z-index:-1;left:-20vw;right:-20vw;top:0;height:245px;
- background:linear-gradient(180deg,#E9E0D7 0%,#EFECE8 94%);pointer-events:none
-}
-.eyebrow{color:#8B7A6D;letter-spacing:1.9px}
-.h1,.section-head h2{color:var(--walnut-deep);font-weight:800}
-.top{align-items:center}
-/* Header actions: neither oversized nor off-centre. */
-.header-icon-btn{
- background:#E5E7E9!important;
- border:1px solid #C9C9C7!important;
- color:var(--walnut-deep)!important;
- box-shadow:0 1px 3px rgba(52,39,28,.08)!important;
-}
-.header-icon-btn svg{stroke:var(--walnut-deep)}
-/* Walnut main canvas: deep warm solid with restrained silver metallic glint. */
-.hero{
- background:linear-gradient(122deg,#5A3D2B 0%,#6B4A33 61%,#967966 100%);
- border:1px solid #6E503F;
- box-shadow:0 12px 28px rgba(63,38,20,.16);
- color:#FFF9F4;
- position:relative;
- overflow:hidden;
-}
-.hero:after{content:"";position:absolute;right:-58px;top:-95px;width:190px;height:230px;border-radius:50%;background:radial-gradient(ellipse,rgba(201,204,208,.23),rgba(201,204,208,0) 72%);pointer-events:none}
-.hero .sub,.hero .tiny,.hero .amount{color:#FFF8F1!important}
-.hero .amount{font-variant-numeric:tabular-nums}
-.hero .tiny{opacity:.86}
-/* Secondary surfaces are true brushed-silver tones, not pure white. */
-.card{
- background:#F7F6F4;
- border:1px solid #D6D2CF;
- box-shadow:0 5px 18px rgba(69,44,26,.065);
- backdrop-filter:none;
-}
-#appointments .ap-card{background:linear-gradient(145deg,#FAF9F6,#ECEEF0);border:1px solid #D6D4D0}
-.avatar,.lib-symbol{background:#DDE0E3;color:var(--walnut);border:1px solid #D6D9DC}
-.ap-card h3{color:var(--walnut-deep)}
-#appointments .ap-card .tiny{color:#80756D}
-#appointments .ap-card .link{color:var(--teal-deep)!important}
-#appointments .ap-card .status:not(.done){background:#DFE2E5;color:var(--walnut);font-weight:750}
-.status.done{background:#E3F1E8;color:#267959}
-.btn{background:var(--walnut);color:#fff;box-shadow:0 4px 12px rgba(107,74,51,.12)}
-.btn.secondary,.iconbutton{background:#E7E9EB;color:var(--walnut-deep);border-color:#CFD1D2;box-shadow:none}
-.btn.text{color:var(--walnut)!important}
-.btn:focus-visible,.tab:focus-visible,.day:focus-visible,.training-chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-/* Accent is reserved for time selection and small interactive markers. */
-.chip,.month-picker{background:#E4E6E8;color:var(--walnut-deep);border:1px solid #D4D5D6}
-.today-btn{background:var(--walnut);border-color:var(--walnut);color:#FFF8F3;box-shadow:none}
-.month-controls{flex-shrink:1}
-.days .day{background:#E8EAEC;border:1px solid #D4D6D8;box-shadow:0 3px 7px rgba(60,44,32,.045);color:var(--walnut)}
-.days .day b{color:var(--walnut)!important}
-.days .day small{color:#776E67}
-.days .day.active{background:var(--walnut)!important;border-color:var(--walnut)!important;box-shadow:0 0 0 1px rgba(107,74,51,.10);color:white!important}
-.days .day.active b{color:white!important}
-.days .day.active small{color:#F2E8E1!important}
-.days .day .dot{background:var(--teal)}
-.days .day.active .dot{background:var(--teal)}
-#dayLabel{background:#E3F5F1;border:1px solid rgba(0,194,184,.22);color:var(--teal-deep)}
-/* Full-width bottom dock extends through the safe area. */
-.nav{
- background:#E1E3E5;
- border-top:1px solid #C7C8C9;
- box-shadow:0 -7px 26px rgba(62,46,32,.07);
- padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));
- -webkit-backdrop-filter:none;
- backdrop-filter:none;
-}
-.nav:after{content:"";position:absolute;top:100%;left:0;right:0;height:100px;background:#E1E3E5;pointer-events:none}
-.nav-two-tabs .tab{background:transparent;color:#746D66}
-.nav-two-tabs .tab.active{background:#CBCFD3!important;color:var(--walnut)!important;border:1px solid #BDC2C5}
-.nav-two-tabs .tab:not(.active){border:1px solid transparent}
-.nav-two-tabs .tab .ico{filter:saturate(.72)}
-.nav-two-tabs .tab.active .ico{filter:saturate(.82)}
-/* Tidy help text / footer leftovers. */
-.appointment-help{display:none!important}
-#calendar .wrap,#billing .wrap{padding-bottom:22px}
-/* Compact live-training notice remains visible, with walnut emphasis. */
-.active-workout-banner{background:#F2F2F0;border-color:#C6C8CA;box-shadow:0 8px 24px rgba(60,38,20,.13)}
-.active-workout-arrow{background:#E1E5E6;color:var(--walnut)}
-.active-workout-main strong{color:var(--walnut-deep)}
-.active-workout-status-dot{background:var(--teal)}
-.active-workout-time{background:#D9F4F0;color:var(--teal-deep)}
-/* Bills: neutral cards, walnut amounts, the teal used sparingly. */
-#billing #openItems .card{background:#F7F7F5;border-color:#D6D6D4}
-#billing #openItems .card strong{color:var(--walnut)}
-#billing #openItems .check{accent-color:var(--teal-deep)}
-#billing #invoices .card{background:#F6F6F4}
-.breakdown-sheet,.breakdown-head{background:#EFECE8}
-.breakdown-summary{background:linear-gradient(125deg,#593B2A,#6B4A33 82%)}
-.breakdown-chip{background:rgba(201,204,208,.19);color:#FAF5EE}
-.breakdown-client{background:#F7F7F5;border-color:#D7D6D2}
-.breakdown-avatar{background:#DCE0E2;color:var(--walnut)}
-.breakdown-position .value{color:var(--walnut)}
-.breakdown-go{background:var(--walnut);color:white}
-/* Workout: walnut typography, silver controls, teal as active accent. */
-.training-sheet,.training-shell{background:#F1EFEC!important;color:var(--walnut-deep)}
-.training-shell{background:#F1EFEC!important}
-.training-topbar{background:#E5E3E0;border-bottom:1px solid #D3D0CD;backdrop-filter:blur(10px)}
-.training-screen-title,.training-client{color:var(--walnut-deep)}
-.training-screen-sub{color:#7F766E}
-.training-circle-btn{background:#E3E6E8;border-color:#C9CBCE;color:var(--walnut-deep)}
-.training-stop-btn{background:var(--walnut);color:white}
-.training-stats-card{background:#E9EAEB;border-color:#D3D4D5}
-.training-stat span{color:#7C736B}
-.training-stat strong{color:var(--walnut-deep)}
-.body-dot{background:#B3B4B5}
-.body-dot.active{background:var(--teal)}
-.training-helper{display:none!important}
-.training-toolbar{display:flex;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:9px}
-.training-toolbar>div{flex:1;min-width:0}
-.training-client{font-size:18px;overflow-wrap:anywhere}
-.training-toolbar>.btn{flex:none;white-space:nowrap}
-.training-ex-avatar{background:#DBDEE0;color:var(--walnut)}
-.training-ex-name{color:var(--walnut)!important}
-.training-chip{background:#E2E4E6;color:#554638}
-.training-util button{background:#E1E3E6;color:#5A514C}
-.training-menu{color:var(--walnut)}
-.training-variant{color:#665348}
-.training-variant small{color:#978D86}
-.hevy-grid-head{color:#8B817A}
-.hevy-prev{color:#9B928E}
-.hevy-set-no,.hevy-check{background:#DEE0E2;color:var(--walnut)}
-.hevy-input{background:#F8F8F6;border-color:#CFD2D5;color:var(--walnut-deep)}
-.hevy-grid-row.done{background:#DDF4EF}
-.hevy-grid-row.done .hevy-check{background:var(--teal-deep);color:white}
-.hevy-grid-row.done .hevy-input,.hevy-grid-row.done .hevy-set-no{background:transparent}
-.training-set-add{background:#E0E2E4;color:var(--walnut-deep)}
-.training-add-exercise{background:var(--walnut);color:white}
-.training-rest-dock{background:#E8E9E9;border-top:1px solid #C9CBCD;box-shadow:0 -5px 20px rgba(49,39,29,.11)}
-.training-rest-progress{background:#CBD0D2}
-.training-rest-progress span{background:var(--teal)}
-.training-rest-time{color:var(--walnut-deep)}
-.training-rest-compact-info span{color:#81766D}
-.training-rest-btn{background:#D7DADD;color:var(--walnut)}
-.training-rest-btn.training-rest-skip{background:var(--walnut);color:white}
-.training-rest-collapse{color:var(--walnut)}
-.training-rest-mini{background:#E4E5E5;color:var(--walnut)}
-.timer-sheet{background:#EFECE8}
-.timer-ring{border-color:var(--teal)}
-.timer-ring-value{color:var(--walnut-deep)}
-.timer-tabs{background:#D5D9DB}
-.timer-side-btn{background:#E0E2E3;color:var(--walnut)}
-.timer-start-btn{background:var(--walnut);color:white}
-.pill{background:#E0F6F2;color:var(--teal-deep)}
-/* Print should never inherit the app background or fixed decorations. */
-@media print{
- html,body,.view.active{background:white!important}
- body:before,.nav:after,#calendar .wrap:before,#billing .wrap:before{display:none!important}
-}
-@media(prefers-reduced-motion:reduce){.days,.nav,.training-rest-dock{scroll-behavior:auto}}
-
 </style>
  </head>
  <body>
@@ -1080,6 +730,7 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
     </div>
     <div class="stack" id="appointments">
     </div>
+    <div class="appointment-help">Tipp: Termin gedrückt halten, um ihn zu bearbeiten.</div>
    </div>
   </main>
   <main class="view" id="billing">
@@ -1253,6 +904,7 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
      <div class="training-toolbar">
       <div>
        <div class="training-client" id="trainingTitle">Training</div>
+       <div class="training-helper">Hevy-inspirierte Trainingsansicht mit deinen PT-Daten</div>
       </div>
       <button class="btn secondary small" id="showTemplatesBtn">Training laden ↺</button>
      </div>
@@ -1296,6 +948,7 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
      <button class="timer-start-btn" id="timerStartBtn">Starten</button>
      <button class="timer-side-btn" id="timerPlus10Btn">+10</button>
     </div>
+    <button class="btn secondary" id="timerResetBtn" type="button">Zurücksetzen</button>
    </section>
   </div>
   <div class="overlay" id="pickerModal">
@@ -1419,6 +1072,28 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
   </div>
   <div id="print-area" style="display:none">
   </div>
+  <style>
+  .training-variant select{min-width:0;width:auto;max-width:100%;padding:6px 8px;font-size:13px}
+  .training-variant{flex-wrap:wrap}
+  .hevy-grid-head,.hevy-grid-row{grid-template-columns:42px minmax(0,1.25fr) repeat(2,minmax(0,1fr)) 48px 34px}
+  .hevy-grid-head.single-measure,.hevy-grid-row.single-measure{grid-template-columns:42px minmax(0,1.25fr) minmax(0,2fr) 48px 34px}
+  .hevy-grid-row.done{padding-inline:0}
+  .hevy-delete{height:38px;border:0;border-radius:10px;background:transparent;color:#A23E4A;font-size:22px}
+  .hevy-delete:hover,.hevy-delete:focus-visible{background:#FBE3E7}
+  .training-util .exercise-grip{touch-action:none;user-select:none;cursor:grab;font-size:17px;line-height:1}
+  .training-exercise.dragging{opacity:.48}
+  .training-exercise.drop-before{box-shadow:0 -3px var(--teal)}
+  .training-exercise.drop-after{box-shadow:0 3px var(--teal)}
+  #timerResetBtn{display:block;margin:14px auto 0}
+  .history-metric{text-align:left;font:inherit;color:inherit;cursor:pointer}
+  .history-metric:hover,.history-metric:focus-visible{border-color:var(--teal)}
+  @media(max-width:640px){
+    .hevy-grid-head,.hevy-grid-row{grid-template-columns:30px minmax(0,1.15fr) repeat(2,minmax(0,1fr)) 36px 28px;gap:5px}
+    .hevy-grid-head.single-measure,.hevy-grid-row.single-measure{grid-template-columns:30px minmax(0,1.15fr) minmax(0,2fr) 36px 28px}
+    .hevy-prev,.hevy-input{padding-inline:2px}
+    .hevy-grid-head{font-size:10px}
+  }
+  </style>
   <script>
    'use strict';
 (() => {
@@ -1619,11 +1294,82 @@ function renderPicker(){let q=norm($('pickerSearch').value);$('pickerList').inne
 function addExercise(name){if(!String(name).trim())return;workout.push({ex:name.trim(),isDetailed:false,kg:'',rep:'',sets:'3',detailedSets:[]});hide('pickerModal');renderWorkout()}
 function showTemplates(){let a=appointments.find(a=>a.id===trainingAppId);if(!a)return;let past=appointments.filter(x=>x.id!==a.id&&norm(x.clientName)===norm(a.clientName)&&x.logbook?.length).sort((x,y)=>y.date.localeCompare(x.date));$('templateItems').innerHTML=past.map(p=>`<button class="card" style="text-align:left" data-template="${esc(p.id)}"><strong>${niceDate(p.date)}</strong><div class="hint">${esc(p.logbook.map(e=>e.ex).join(' · '))}</div></button>`).join('')||'<div class="empty">Kein vorheriges Training gespeichert.</div>';show('templateModal')}
 function setsOf(e){return e.isDetailed?(e.detailedSets||[]):setRows(e)}
-function recordsOf(name,client=''){let out=[];appointments.forEach(a=>{if(client&&a.clientName!==client)return;(a.logbook||[]).forEach(e=>{if(norm(e.ex)===norm(name))out.push({client:a.clientName,date:a.date,time:a.time,sets:setsOf(e)})})});return out.sort((a,b)=>b.date.localeCompare(a.date)||String(b.time).localeCompare(String(a.time)))}
-function topWeight(sets){return Math.max(0,...sets.map(s=>Number(s.kg)||0))}
-function showHistory(name,fromWorkout=false){historyName=name;let a=appointments.find(a=>a.id===trainingAppId);historyFilter=fromWorkout?a?.clientName||'':'';$('historyTitle').textContent=name;renderHistory();show('historyModal')}
-function renderHistory(){let all=recordsOf(historyName),records=recordsOf(historyName,historyFilter),clients=[...new Set(all.map(x=>x.client))],top=Math.max(0,...records.flatMap(r=>r.sets.map(s=>Number(s.kg)||0))),best1=Math.max(0,...records.flatMap(r=>r.sets.map(s=>Number(s.kg)>0&&Number(s.rep)>0?Number(s.kg)*(1+Number(s.rep)/30):0)));$('historyContent').innerHTML=`<div class="card"><label class="flabel">Kunde</label><select class="field" id="historyClient"><option value="">Alle Kunden</option>${clients.map(c=>`<option value="${esc(c)}" ${historyFilter===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="kpi" style="margin:13px 0"><div class="card"><div class="sub">Trainingseinträge</div><strong style="font-size:23px">${records.length}</strong></div><div class="card"><div class="sub">Höchstes Gewicht</div><strong style="font-size:23px">${top?top+' kg':'–'}</strong></div></div><div class="card"><div class="sub">Bestes geschätztes 1RM</div><strong style="font-size:23px">${best1?best1.toLocaleString('de-DE',{maximumFractionDigits:1})+' kg':'–'}</strong></div><div class="divider"></div><h3>Verlaufskurve · Top-Gewicht</h3>${chart(records)}</div><div class="section-head"><h2>Trainingshistorie</h2></div>${records.map(r=>`<div class="card" style="margin-bottom:9px"><strong>${niceDate(r.date)} · ${esc(r.client)}</strong><div class="spark">${esc(r.time)} Uhr</div><div style="margin-top:8px">${r.sets.map((s,i)=>`<span class="pill">${i+1}. ${esc(s.kg||'–')} kg × ${esc(s.rep||'–')}</span>`).join('')}</div></div>`).join('')||'<div class="empty">Keine Trainingseinträge für diese Auswahl.</div>'}<p class="hint">Vergleich nur anhand lokal gespeicherter Trainingsdaten.</p>`}
-function chart(records){let values=[...records].reverse().map(r=>({d:niceDate(r.date,{day:'2-digit',month:'2-digit'}),v:topWeight(r.sets)}));if(values.length<2)return '<div class="empty">Mindestens zwei Einträge für eine Verlaufskurve benötigt.</div>';let w=320,h=160,lo=Math.min(0,...values.map(x=>x.v)),hi=Math.max(1,...values.map(x=>x.v));if(hi===lo)hi++;let pts=values.map((x,i)=>({x:18+i*284/(values.length-1),y:18+(hi-x.v)/(hi-lo)*110,...x}));return `<svg class="chart" viewBox="0 0 ${w} ${h}" aria-label="Top-Gewicht Entwicklung"><polyline fill="none" stroke="#F4546B" stroke-width="3" points="${pts.map(p=>p.x+','+p.y).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="#F4546B"/><text x="${p.x}" y="${Math.max(10,p.y-9)}" text-anchor="middle" fill="#B94456" font-size="9">${p.v}</text>${(i===0||i===pts.length-1)?`<text x="${p.x}" y="150" text-anchor="middle" font-size="10" fill="#78848D">${p.d}</text>`:''}`).join('')}</svg><p class="hint">Top-Gewicht je Training, in kg.</p>`}
+function recordsOf(name,client=''){let out=[];appointments.forEach(a=>{if(client&&a.clientName!==client)return;(a.logbook||[]).forEach(e=>{if(norm(e.ex)===norm(name))out.push({appointmentId:a.id,client:a.clientName,date:a.date,time:a.time,type:exerciseType(e),sets:setsOf(e)})})});return out.sort((a,b)=>b.date.localeCompare(a.date)||String(b.time).localeCompare(String(a.time)))}
+const exerciseTypes = {
+  weight: {label:'Gewicht + Wdh.', fields:[['kg','kg', 'Gewicht (kg)'],['rep','Wdh.','Wiederholungen']]},
+  added: {label:'Körpergewicht + Zusatzgewicht', fields:[['kg','+ kg','Zusatzgewicht (kg)'],['rep','Wdh.','Wiederholungen']]},
+  body: {label:'Körpergewicht · nur Wdh.', fields:[['rep','Wdh.','Wiederholungen']]},
+  seconds: {label:'Dauer in Sekunden', fields:[['seconds','Sek.','Dauer (Sekunden)']]},
+  minutes: {label:'Dauer in Minuten', fields:[['minutes','Min.','Dauer (Minuten)']]},
+  box: {label:'Boxhöhe + Wdh.', fields:[['box','cm','Boxhöhe (cm)'],['rep','Wdh.','Wiederholungen']]},
+  step: {label:'Stufenhöhe + Wdh.', fields:[['step','cm','Stufenhöhe über dem Boden (cm)'],['rep','Wdh.','Wiederholungen']]},
+  grip: {label:'Griffposition am Turm + Wdh.', fields:[['grip','Loch','Lochnummer am Turm'],['rep','Wdh.','Wiederholungen']]}
+};
+function exerciseType(entry){return Object.hasOwn(exerciseTypes,entry.type)?entry.type:'weight'}
+function tracksLoad(type){return type==='weight'||type==='added'}
+function setValue(row,field){
+  if(field==='minutes'&&row.minutes==null&&row.seconds!=null) return row.seconds===''?'':Number(row.seconds)/60;
+  if(field==='seconds'&&row.seconds==null&&row.minutes!=null) return row.minutes===''?'':Number(row.minutes)*60;
+  return row[field]??'';
+}
+function setSummary(row,type){
+  return exerciseTypes[type].fields.map(([key,unit])=>{
+    const value=setValue(row,key);
+    return `${esc(value===''?'–':value)} ${unit}`;
+  }).join(' × ');
+}
+const historyMetrics = [
+  {id:'weight',label:'Höchstes Gewicht',unit:'kg', hint:'Höchstes Gewicht je Training'},
+  {id:'reps',label:'Wiederholungen',unit:'Wdh.',hint:'Höchste Wiederholungszahl pro Satz je Training'},
+  {id:'volume',label:'Gesamtvolumen',unit:'kg',hint:'Summe aus Gewicht × Wiederholungen je Training. Bei Körpergewichtsübungen zählt das eingetragene Zusatzgewicht.'},
+  {id:'duration',label:'Dauer',unit:'Sek.',hint:'Längste Satzdauer je Training'},
+  {id:'box',label:'Boxhöhe',unit:'cm',hint:'Höchste eingetragene Boxhöhe je Training'},
+  {id:'step',label:'Stufenhöhe',unit:'cm',hint:'Höchste eingetragene Stufenhöhe je Training'},
+  {id:'grip',label:'Griffposition',unit:'Loch',hint:'Höchste eingetragene Lochnummer je Training'}
+];
+let historyMetricId='weight';
+function metricValue(record,id){
+  const {type,sets}=record;
+  const fields=exerciseTypes[type].fields;
+  if((id==='weight'||id==='volume')&&!tracksLoad(type))return null;
+  if(id==='reps'&&!fields.some(([key])=>key==='rep'))return null;
+  if(id==='duration'&&type!=='seconds'&&type!=='minutes')return null;
+  if(['box','step','grip'].includes(id)&&type!==id)return null;
+  const key={weight:'kg',volume:'kg',reps:'rep',duration:'seconds'}[id]||id;
+  const values=sets.filter(s=>setValue(s,key)!==''&&(id!=='volume'||setValue(s,'rep')!==''))
+    .map(s=>Number(setValue(s,key))*(id==='volume'?Number(s.rep):1));
+  if(!values.length)return null;
+  return id==='volume'?values.reduce((sum,value)=>sum+value,0):Math.max(...values);
+}
+function availableMetrics(records){
+  return historyMetrics.filter(metric=>records.some(r=>metricValue(r,metric.id)!==null));
+}
+const formatMetric=value=>value.toLocaleString('de-DE',{maximumFractionDigits:2});
+function showHistory(name,fromWorkout=false){historyMetricId='weight';historyName=name;let a=appointments.find(a=>a.id===trainingAppId);historyFilter=fromWorkout?a?.clientName||'':'';$('historyTitle').textContent=name;renderHistory();show('historyModal')}
+function renderHistory(){
+  const all=recordsOf(historyName),records=recordsOf(historyName,historyFilter);
+  const clients=[...new Set(all.map(x=>x.client))];
+  const metrics=availableMetrics(records);
+  const metric=metrics.find(m=>m.id===historyMetricId)||metrics[0]||historyMetrics[0];
+  historyMetricId=metric.id;
+  const top=Math.max(...records.map(r=>metricValue(r,metric.id)).filter(v=>v!==null));
+  const best1=Math.max(0,...records.filter(r=>tracksLoad(r.type)).flatMap(r=>r.sets.map(s=>Number(s.kg)>0&&Number(s.rep)>0?Number(s.kg)*(1+Number(s.rep)/30):0)));
+  $('historyContent').innerHTML=`
+   <div class="card"><label class="flabel" for="historyClient">Kunde</label><select class="field" id="historyClient"><option value="">Alle Kunden</option>${clients.map(c=>`<option value="${esc(c)}" ${historyFilter===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+   <div class="kpi" style="margin:13px 0">
+    <div class="card"><div class="sub">Trainingseinträge</div><strong style="font-size:23px">${records.length}</strong></div>
+    <button type="button" class="card history-metric" id="historyMetric" title="Kennzahl wechseln" ${metrics.length<2?'disabled':''}>
+     <div class="sub">${metric.label}${metrics.length>1?' ↻':''}</div>
+     <strong style="font-size:23px">${Number.isFinite(top)?formatMetric(top)+' '+metric.unit:'–'}</strong>
+    </button>
+   </div>
+   ${records.some(r=>tracksLoad(r.type))?`<div class="card"><div class="sub">Bestes geschätztes 1RM</div><strong style="font-size:23px">${best1?formatMetric(best1)+' kg':'–'}</strong></div>`:''}
+   <div class="divider"></div><h3>Verlaufskurve · ${metric.label}</h3>${chart(records,metric)}
+   <div class="section-head"><h2>Trainingshistorie</h2></div>
+   ${records.map(r=>`<div class="card" style="margin-bottom:9px"><strong>${niceDate(r.date)} · ${esc(r.client)}</strong><div class="spark">${esc(r.time)} Uhr</div><div style="margin-top:8px">${r.sets.map((s,i)=>`<span class="pill">${i+1}. ${setSummary(s,r.type)}</span>`).join('')}</div></div>`).join('')||'<div class="empty">Keine Trainingseinträge für diese Auswahl.</div>'}
+   <p class="hint">Vergleich nur anhand lokal gespeicherter Trainingsdaten.</p>`;
+}
+function chart(records,metric){let values=[...records].reverse().map(r=>({d:niceDate(r.date,{day:'2-digit',month:'2-digit'}),v:metricValue(r,metric.id)})).filter(x=>x.v!==null);if(values.length<2)return '<div class="empty">Mindestens zwei Einträge für eine Verlaufskurve benötigt.</div>';let w=320,h=160,lo=Math.min(0,...values.map(x=>x.v)),hi=Math.max(1,...values.map(x=>x.v));if(hi===lo)hi++;let pts=values.map((x,i)=>({x:18+i*284/(values.length-1),y:18+(hi-x.v)/(hi-lo)*110,...x}));return `<svg class="chart" viewBox="0 0 ${w} ${h}" aria-label="${metric.label} im Verlauf"><polyline fill="none" stroke="#F4546B" stroke-width="3" points="${pts.map(p=>p.x+','+p.y).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="#F4546B"/><text x="${p.x}" y="${Math.max(10,p.y-9)}" text-anchor="middle" fill="#B94456" font-size="9">${formatMetric(p.v)}</text>${(i===0||i===pts.length-1)?`<text x="${p.x}" y="150" text-anchor="middle" font-size="10" fill="#78848D">${p.d}</text>`:''}`).join('')}</svg><p class="hint">${metric.hint} (${metric.unit})</p>`}
 function libraryEdit(name=null){libraryEditing=name;$('libraryEditName').value=name||'';show('libraryEditModal')}
 function librarySave(){let name=$('libraryEditName').value.trim();if(!name)return alert('Übungsname eingeben.');if(libraryEditing)personalExercises=personalExercises.filter(x=>norm(x)!==norm(libraryEditing));if(!personalExercises.some(x=>norm(x)===norm(name)))personalExercises.push(name);hide('libraryEditModal');persist()}
 function libraryAction(name,action){if(action==='history')return showHistory(name);if(action==='edit')return libraryEdit(name);if(action==='delete'&&confirm('Übung aus Bibliothek entfernen? Vorhandene Trainings bleiben erhalten.')){personalExercises=personalExercises.filter(x=>norm(x)!==norm(name));persist()}}
@@ -1676,11 +1422,29 @@ $('invoiceButton').addEventListener('click',createInvoice);$('openItems').addEve
 $('invoices').addEventListener('click',e=>{let b=e.target.closest('[data-invact]'),inv=b?.closest('[data-invoice]');if(b&&inv)invoiceAction(inv.dataset.invoice,b.dataset.invact,b.dataset.item)});
 $('librarySearch').addEventListener('input',renderLibrary);$('createExercise').addEventListener('click',()=>libraryEdit());$('saveLibraryBtn').addEventListener('click',librarySave);$('libraryItems').addEventListener('click',e=>{let b=e.target.closest('[data-lib]'),item=b?.closest('[data-name]');if(b&&item)libraryAction(decodeURIComponent(item.dataset.name),b.dataset.lib)});
 $('leaveTraining').addEventListener('click',()=>leaveTraining());$('saveTrainingBtn').addEventListener('click',()=>saveTraining());$('showPickerBtn').addEventListener('click',showPicker);$('showTemplatesBtn').addEventListener('click',showTemplates);
-$('trainingEntries').addEventListener('input',e=>{let field=e.target.dataset.field,card=e.target.closest('[data-ex]');if(!field||!card)return;let ex=workout[Number(card.dataset.ex)],set=e.target.closest('[data-set]');if(set&&ex.isDetailed){ex.detailedSets[Number(set.dataset.set)][field]=e.target.value}else ex[field]=e.target.value});
+$('trainingEntries').addEventListener('input',e=>{let field=e.target.dataset.field,card=e.target.closest('[data-ex]');if(!field||!card)return;let ex=workout[Number(card.dataset.ex)],set=e.target.closest('[data-set]');if(set&&ex.isDetailed){const row=ex.detailedSets[Number(set.dataset.set)];
+row[field]=e.target.value;
+if(field==='minutes')delete row.seconds;
+if(field==='seconds')delete row.minutes;}else ex[field]=e.target.value});
 $('trainingEntries').addEventListener('click',e=>{let b=e.target.closest('[data-exact]'),card=b?.closest('[data-ex]');if(b&&card)exerciseAction(Number(card.dataset.ex),b.dataset.exact,Number(b.closest('[data-set]')?.dataset.set))});
 $('trainingEntries').addEventListener('input',()=>saveLiveWorkoutSession());
+$('trainingEntries').addEventListener('change',e=>{
+  if(!e.target.matches('[data-exercise-type]'))return;
+  const index=Number(e.target.closest('[data-ex]').dataset.ex);
+  workout[index].type=e.target.value;
+  renderWorkout();
+  $('trainingEntries').querySelector(`[data-ex="${index}"] select`).focus({preventScroll:true});
+});
 $('pickerSearch').addEventListener('input',renderPicker);$('pickerList').addEventListener('click',e=>{let b=e.target.closest('[data-picker]'),item=b?.closest('[data-name]');if(b&&item)addExercise(decodeURIComponent(item.dataset.name))});$('customPickerBtn').addEventListener('click',()=>{let name=$('pickerSearch').value.trim()||prompt('Name der neuen Übung:');if(name)addExercise(name)});
 $('templateItems').addEventListener('click',e=>{let b=e.target.closest('[data-template]');if(!b||!confirm('Aktuelle Eingaben durch ausgewähltes Training ersetzen?'))return;let a=appointments.find(x=>x.id===b.dataset.template);workout=normalizeWorkoutForOverlay(a?.logbook);hide('templateModal');renderWorkout()});
+$('historyContent').addEventListener('click',e=>{
+  if(!e.target.closest('#historyMetric'))return;
+  const metrics=availableMetrics(recordsOf(historyName,historyFilter));
+  if(metrics.length<2)return;
+  historyMetricId=metrics[(metrics.findIndex(m=>m.id===historyMetricId)+1)%metrics.length].id;
+  renderHistory();
+  $('historyMetric').focus({preventScroll:true});
+});
 $('historyContent').addEventListener('change',e=>{if(e.target.id==='historyClient'){historyFilter=e.target.value;renderHistory()}});
 $('copyBackupBtn').addEventListener('click',exportBackup);$('downloadBackupBtn').addEventListener('click',()=>download(JSON.stringify(backupObject(),null,2),`pt-backup-${localDate(new Date())}.json`,'application/json'));$('importBackupBtn').addEventListener('click',importBackup);
 
@@ -1690,40 +1454,91 @@ let restTimer={mode:'countdown',duration:180,remaining:180,running:false,interva
 function timeLabel(sec){sec=Math.max(0,Math.round(sec||0));let h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return h>0?`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
 function shortDurationLabel(sec){sec=Math.max(0,Math.round(sec||0));let h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;if(h>0)return `${h}h ${m}m`;if(m>0)return `${m}m ${s}s`;return `${s}s`}
 function initials(name){return String(name||'ÜB').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'ÜB'}
-function normalizeWorkoutForOverlay(logbook){return (logbook||[]).map(entry=>{let rows=(entry.isDetailed?(entry.detailedSets||[]):Array.from({length:Math.max(1,Math.min(30,parseInt(entry.sets)||1))},()=>({kg:entry.kg??'',rep:entry.rep??''}))).map(set=>({kg:String(set.kg??''),rep:String(set.rep??''),done:!!set.done}));return {ex:String(entry.ex||''),isDetailed:true,detailedSets:rows,restSeconds:Number(entry.restSeconds)||180,note:String(entry.note||'')}})}
+function normalizeWorkoutForOverlay(logbook){
+  return (logbook||[]).map(entry=>({
+    ex:String(entry.ex||''),type:exerciseType(entry),isDetailed:true,
+    detailedSets:setsOf(entry).map(set=>({...set,kg:String(set.kg??''),rep:String(set.rep??''),done:!!set.done})),
+    restSeconds:Number(entry.restSeconds)||180,note:String(entry.note||'')
+  }));
+}
 function getExerciseRows(ex){if(!Array.isArray(ex.detailedSets))ex.detailedSets=[];return ex.detailedSets}
-function previousExerciseRows(name){let app=appointments.find(a=>a.id===trainingAppId);if(!app)return[];let previous=appointments.filter(a=>a.id!==app.id&&norm(a.clientName)===norm(app.clientName)&&(a.logbook||[]).some(e=>norm(e.ex)===norm(name))).sort((a,b)=>`${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`))[0];if(!previous)return[];let match=(previous.logbook||[]).find(e=>norm(e.ex)===norm(name));return setsOf(match||{}).map(s=>({kg:s.kg??'',rep:s.rep??''}))}
-function computeTrainingStats(){let done=0,vol=0;workout.forEach(ex=>getExerciseRows(ex).forEach(r=>{if(r.done){done++;vol+=(Number(r.kg)||0)*(Number(r.rep)||0)}}));return {done,volume:vol}}
+function previousExerciseRows(exercise){
+  const app=appointments.find(a=>a.id===trainingAppId);
+  if(!app)return [];
+  const type=exerciseType(exercise);
+  const compatible=r=>r.type===type||(['minutes','seconds'].includes(r.type)&&['minutes','seconds'].includes(type));
+  return recordsOf(exercise.ex,app.clientName).find(r=>r.appointmentId!==app.id&&compatible(r))?.sets||[];
+}
+function computeTrainingStats(){let done=0,vol=0;workout.forEach(ex=>getExerciseRows(ex).forEach(r=>{if(r.done){done++;if(tracksLoad(exerciseType(ex)))vol+=(Number(r.kg)||0)*(Number(r.rep)||0)}}));return {done,volume:vol}}
 function updateTrainingStats(){let stats=computeTrainingStats();if($('trainingVolume'))$('trainingVolume').textContent=`${Number(stats.volume||0).toLocaleString('de-DE',{maximumFractionDigits:1})} kg`;if($('trainingSetCount'))$('trainingSetCount').textContent=String(stats.done);if($('trainingDuration'))$('trainingDuration').textContent=shortDurationLabel((Date.now()-trainingStartedAt)/1000||0)}
 function startTrainingTicker(){stopTrainingTicker();trainingTicker=setInterval(updateTrainingStats,1000);updateTrainingStats()}
 function stopTrainingTicker(){if(trainingTicker){clearInterval(trainingTicker);trainingTicker=null}}
 function restProgressPct(){if(restTimer.mode==='stopwatch')return 100;let total=Math.max(1,restTimer.duration||1),remaining=Math.max(0,restTimer.remaining||0);return Math.max(0,Math.min(100,(remaining/total)*100))}
-function syncRestUi(){let dock=$('restDock');if(!dock)return;let active=restTimer.running||restTimer.remaining!==restTimer.duration||restTimer.mode==='stopwatch';dock.classList.toggle('hidden',!active);$('restDockLabel').textContent=timeLabel(restTimer.mode==='stopwatch'?restTimer.remaining:restTimer.remaining);$('restDockProgress').style.width=`${restProgressPct()}%`;if($('timerModalValue'))$('timerModalValue').textContent=timeLabel(restTimer.remaining);document.querySelectorAll('.timer-tab').forEach(btn=>btn.classList.toggle('active',btn.dataset.timermode===restTimer.mode));if($('timerStartBtn'))$('timerStartBtn').textContent=restTimer.running?'Pause':(restTimer.remaining!==restTimer.duration||restTimer.mode==='stopwatch'&&restTimer.remaining>0)?'Weiter':'Starten'}
+function syncRestUi(){let dock=$('restDock');if(!dock)return;let baseline=restTimer.mode==='stopwatch'?0:restTimer.duration;let active=restTimer.running||restTimer.remaining!==baseline;dock.classList.toggle('hidden',!active);$('restDockLabel').textContent=timeLabel(restTimer.mode==='stopwatch'?restTimer.remaining:restTimer.remaining);$('restDockProgress').style.width=`${restProgressPct()}%`;if($('timerModalValue'))$('timerModalValue').textContent=timeLabel(restTimer.remaining);document.querySelectorAll('.timer-tab').forEach(btn=>btn.classList.toggle('active',btn.dataset.timermode===restTimer.mode));if($('timerStartBtn'))$('timerStartBtn').textContent=restTimer.running?'Pause':(restTimer.remaining>0&&restTimer.remaining!==baseline)?'Weiter':'Starten'}
 function stopRestInterval(){if(restTimer.interval){clearInterval(restTimer.interval);restTimer.interval=null}restTimer.running=false;syncRestUi()}
 function restTick(){if(!restTimer.running)return;let now=Date.now();let delta=Math.max(0,(now-restTimer.lastTick)/1000);restTimer.lastTick=now;if(restTimer.mode==='countdown'){restTimer.remaining=Math.max(0,restTimer.remaining-delta);if(restTimer.remaining<=0){restTimer.remaining=0;stopRestInterval()}}else{restTimer.remaining=Math.max(0,restTimer.remaining+delta)}syncRestUi()}
 function startRestInterval(){if(restTimer.interval)clearInterval(restTimer.interval);restTimer.running=true;restTimer.lastTick=Date.now();restTimer.interval=setInterval(restTick,200);syncRestUi()}
 function startRestTimer(seconds){restTimer.mode='countdown';restTimer.duration=Math.max(10,Math.round(seconds||180));restTimer.remaining=restTimer.duration;startRestInterval();syncRestUi()}
-function resetRestTimer(){restTimer.duration=180;restTimer.remaining=180;stopRestInterval();syncRestUi()}
+function resetRestTimer(){
+  restTimer.remaining=restTimer.mode==='stopwatch'?0:restTimer.duration;
+  stopRestInterval();
+  saveLiveWorkoutSession();
+}
 function openRestTimerModal(){syncRestUi();show('restTimerModal')}
 function closeRestTimerModal(){hide('restTimerModal')}
 function toggleTimerStart(){if(restTimer.running){stopRestInterval();return}if(restTimer.mode==='countdown'&&restTimer.remaining<=0)restTimer.remaining=restTimer.duration||180;startRestInterval()}
 function adjustTimer(seconds){if(restTimer.mode==='countdown'){restTimer.duration=Math.max(10,Math.round((restTimer.duration||0)+seconds));restTimer.remaining=Math.max(0,Math.round((restTimer.remaining||0)+seconds))}else{restTimer.remaining=Math.max(0,Math.round((restTimer.remaining||0)+seconds))}syncRestUi()}
-function setTimerMode(mode){restTimer.mode=mode==='stopwatch'?'stopwatch':'countdown';if(restTimer.mode==='stopwatch'){restTimer.remaining=restTimer.running?restTimer.remaining:0}else{if(restTimer.duration<10)restTimer.duration=180;if(restTimer.remaining===0)restTimer.remaining=restTimer.duration}syncRestUi()}
+function setTimerMode(mode){
+  if(mode===restTimer.mode)return;
+  restTimer.mode=mode==='stopwatch'?'stopwatch':'countdown';
+  resetRestTimer();
+}
 openTraining=function(id){let a=appointments.find(x=>x.id===id);if(!a)return;trainingAppId=id;workout=normalizeWorkoutForOverlay(a.logbook);originalWorkout=JSON.stringify(workout);trainingStartedAt=Date.now();$('trainingTitle').textContent=a.clientName;$('trainingDate').textContent=`${niceDate(a.date)} · ${a.time} Uhr`;renderWorkout();startTrainingTicker();syncRestUi();show('trainingModal')}
 leaveTraining=function(){if(JSON.stringify(workout)!==originalWorkout&&!confirm('Ungespeicherte Änderungen verwerfen?'))return;stopTrainingTicker();stopRestInterval();restTimer.remaining=restTimer.duration;hide('trainingModal')}
-renderWorkout=function(){let html=workout.map((e,i)=>{let prev=previousExerciseRows(e.ex);let rows=getExerciseRows(e);return `<article class="training-exercise" data-ex="${i}"><div class="training-ex-header"><div class="training-ex-main"><div class="training-ex-avatar">${esc(initials(e.ex))}</div><div class="training-ex-text"><input class="training-ex-name" data-field="ex" value="${esc(e.ex)}" aria-label="Übungsname"><div class="training-ex-subline"><button class="training-chip" data-exact="rest"><small>◷</small>Pause: ${Math.floor((e.restSeconds||180)/60)}min ${(e.restSeconds||180)%60}s</button><button class="training-chip" data-exact="note"><small>✎</small>${e.note?esc(e.note):'Notiz'}</button></div></div></div><div class="training-ex-tools"><button class="training-menu" data-exact="history">⋮</button><div class="training-util"><button data-exact="up">↑</button><button data-exact="down">↓</button><button data-exact="remove">✕</button></div></div></div><div class="training-variant">⌂ <span>${rows.length} Sätze</span> <small>Trainingslog</small></div><div class="hevy-grid-head"><span>SET</span><span>VORHERIGE</span><span>KG</span><span>WDH</span><span>✓</span></div>${rows.map((r,j)=>`<div class="hevy-grid-row ${r.done?'done':''}" data-set="${j}"><div class="hevy-set-no">${j+1}</div><div class="hevy-prev">${prev[j]?`${esc(prev[j].kg||'–')}kg x ${esc(prev[j].rep||'–')}`:'—'}</div><input class="hevy-input" type="number" min="0" step="any" data-field="kg" value="${esc(r.kg)}"><input class="hevy-input" type="number" min="0" step="1" data-field="rep" value="${esc(r.rep)}"><button class="hevy-check" data-exact="toggleDone">${r.done?'✓':'✓'}</button><button class="remove" style="display:none" data-exact="removeSet">×</button></div>`).join('')}<button class="training-set-add" data-exact="addSet">＋ Satz hinzufügen</button></article>`}).join('');$('trainingEntries').innerHTML=html||'<div class="empty">Noch keine Übungen. Tippe auf „Übung hinzufügen“.</div>';updateTrainingStats()}
-exerciseAction=function(i,action,setIndex){let e=workout[i];if(!e)return;let rows=getExerciseRows(e);if(action==='history')return showHistory(e.ex,true);if(action==='remove'){if(!confirm('Übung aus Training entfernen?'))return;workout.splice(i,1);renderWorkout();return}if(action==='up'&&i>0){[workout[i-1],workout[i]]=[workout[i],workout[i-1]];renderWorkout();return}if(action==='down'&&i<workout.length-1){[workout[i+1],workout[i]]=[workout[i],workout[i+1]];renderWorkout();return}if(action==='note'){let note=prompt('Notiz für diese Übung:',e.note||'');if(note===null)return;e.note=note;renderWorkout();return}if(action==='rest'){let minutes=prompt('Pause in Minuten (z. B. 3 oder 2.5):',String((e.restSeconds||180)/60).replace('.',','));if(minutes===null)return;let value=Number(String(minutes).replace(',','.'));if(!Number.isFinite(value)||value<=0)return alert('Ungültige Zeit.');e.restSeconds=Math.max(10,Math.round(value*60));renderWorkout();return}if(action==='addSet'){let last=rows[rows.length-1]||{kg:'',rep:'',done:false};rows.push({kg:last.kg,rep:last.rep,done:false});renderWorkout();return}if(action==='removeSet'){if(Number.isInteger(setIndex)&&setIndex>=0){rows.splice(setIndex,1);if(!rows.length)rows.push({kg:'',rep:'',done:false});renderWorkout()}return}if(action==='toggleDone'&&Number.isInteger(setIndex)&&setIndex>=0){rows[setIndex].done=!rows[setIndex].done;if(rows[setIndex].done)startRestTimer(e.restSeconds||180);renderWorkout();syncRestUi();return}}
-addExercise=function(name){if(!String(name).trim())return;workout.push({ex:name.trim(),isDetailed:true,detailedSets:[{kg:'',rep:'',done:false},{kg:'',rep:'',done:false}],restSeconds:180,note:''});hide('pickerModal');renderWorkout()}
-saveTraining=function(){let a=appointments.find(x=>x.id===trainingAppId);if(!a)return;let output=[];for(let e of workout){if(!String(e.ex||'').trim())continue;let rows=getExerciseRows(e);if(rows.some(s=>invalidWeight(s.kg)||invalidReps(s.rep)))return alert('Bitte gültige Gewichte und Wiederholungen eingeben.');output.push({ex:e.ex.trim(),isDetailed:true,kg:'',rep:'',sets:'',restSeconds:Number(e.restSeconds)||180,note:String(e.note||''),detailedSets:rows.map(s=>({kg:String(s.kg??''),rep:String(s.rep??''),done:!!s.done}))})}a.logbook=output;if(persist()){originalWorkout=JSON.stringify(workout);stopTrainingTicker();stopRestInterval();restTimer.remaining=restTimer.duration;hide('trainingModal')}}
+renderWorkout=function(){
+  const html=workout.map((e,i)=>{
+    const prev=previousExerciseRows(e),rows=getExerciseRows(e),type=exerciseType(e);
+    const fields=exerciseTypes[type].fields;
+    const layout=fields.length===1?'single-measure':'';
+    return `<article class="training-exercise" data-ex="${i}"><div class="training-ex-header"><div class="training-ex-main"><div class="training-ex-avatar">${esc(initials(e.ex))}</div><div class="training-ex-text"><input class="training-ex-name" data-field="ex" value="${esc(e.ex)}" aria-label="Übungsname"><div class="training-ex-subline"><button class="training-chip" data-exact="rest"><small>◷</small>Pause: ${Math.floor((e.restSeconds||180)/60)}min ${(e.restSeconds||180)%60}s</button><button class="training-chip" data-exact="note"><small>✎</small>${e.note?esc(e.note):'Notiz'}</button></div></div></div><div class="training-ex-tools"><button class="training-menu" data-exact="history">⋮</button><div class="training-util"><button type="button" class="exercise-grip" aria-label="Übung verschieben" title="Gedrückt halten und ziehen oder Pfeiltasten verwenden">⠿</button><button data-exact="remove">✕</button></div></div></div>
+     <div class="training-variant">⌂ <span>${rows.length} Sätze</span>
+      <select class="field" data-exercise-type aria-label="Übungsart">
+       ${Object.entries(exerciseTypes).map(([key,spec])=>`<option value="${key}" ${key===type?'selected':''}>${spec.label}</option>`).join('')}
+      </select>
+     </div>
+     <div class="hevy-grid-head ${layout}"><span>SET</span><span>VORHERIGE</span>${fields.map(([,unit])=>`<span>${unit}</span>`).join('')}<span>✓</span><span></span></div>
+     ${rows.map((row,j)=>`
+      <div class="hevy-grid-row ${layout} ${row.done?'done':''}" data-set="${j}">
+       <div class="hevy-set-no">${j+1}</div><div class="hevy-prev">${prev[j]?setSummary(prev[j],type):'—'}</div>
+       ${fields.map(([key,,label])=>`<input class="hevy-input" type="number" min="0" step="${['rep','grip'].includes(key)?1:'any'}" data-field="${key}" value="${esc(setValue(row,key))}" aria-label="${label}, Satz ${j+1}">`).join('')}
+       <button class="hevy-check" data-exact="toggleDone" aria-label="Satz ${j+1} abhaken" aria-pressed="${row.done}">✓</button>
+       <button class="hevy-delete" data-exact="removeSet" aria-label="Satz ${j+1} löschen" title="Satz löschen">×</button>
+      </div>`).join('')}
+     <button class="training-set-add" data-exact="addSet">＋ Satz hinzufügen</button>
+    </article>`;
+  }).join('');
+  $('trainingEntries').innerHTML=html||'<div class="empty">Noch keine Übungen. Tippe auf „Übung hinzufügen“.</div>';
+  updateTrainingStats();
+};
+exerciseAction=function(i,action,setIndex){let e=workout[i];if(!e)return;let rows=getExerciseRows(e);if(action==='history')return showHistory(e.ex,true);if(action==='remove'){if(!confirm('Übung aus Training entfernen?'))return;workout.splice(i,1);renderWorkout();return}if(action==='up'&&i>0){[workout[i-1],workout[i]]=[workout[i],workout[i-1]];renderWorkout();return}if(action==='down'&&i<workout.length-1){[workout[i+1],workout[i]]=[workout[i],workout[i+1]];renderWorkout();return}if(action==='note'){let note=prompt('Notiz für diese Übung:',e.note||'');if(note===null)return;e.note=note;renderWorkout();return}if(action==='rest'){let minutes=prompt('Pause in Minuten (z. B. 3 oder 2.5):',String((e.restSeconds||180)/60).replace('.',','));if(minutes===null)return;let value=Number(String(minutes).replace(',','.'));if(!Number.isFinite(value)||value<=0)return alert('Ungültige Zeit.');e.restSeconds=Math.max(10,Math.round(value*60));renderWorkout();return}if(action==='addSet'){let last=rows[rows.length-1]||{kg:'',rep:'',done:false};rows.push({...last,done:false});renderWorkout();return}if(action==='removeSet'){if(rows[setIndex]){rows.splice(setIndex,1);renderWorkout()}return}if(action==='toggleDone'&&Number.isInteger(setIndex)&&setIndex>=0){rows[setIndex].done=!rows[setIndex].done;if(rows[setIndex].done)startRestTimer(e.restSeconds||180);renderWorkout();syncRestUi();return}}
+addExercise=function(name){if(!String(name).trim())return;workout.push({ex:name.trim(),type:(recordsOf(name,appointments.find(a=>a.id===trainingAppId)?.clientName)[0]||recordsOf(name)[0])?.type||'weight',isDetailed:true,detailedSets:[{kg:'',rep:'',done:false},{kg:'',rep:'',done:false}],restSeconds:180,note:''});hide('pickerModal');renderWorkout()}
+saveTraining=function(){let a=appointments.find(x=>x.id===trainingAppId);if(!a)return;let output=[];for(let e of workout){if(!String(e.ex||'').trim())continue;let rows=getExerciseRows(e);const type=exerciseType(e);
+if(!rows.length)continue;
+if(rows.some(s=>exerciseTypes[type].fields.some(([key])=>(['rep','grip'].includes(key)?invalidReps:invalidWeight)(setValue(s,key)))))return alert('Bitte gültige Satzwerte eingeben.');
+output.push({ex:e.ex.trim(),type,isDetailed:true,kg:'',rep:'',sets:'',restSeconds:Number(e.restSeconds)||180,note:String(e.note||''),detailedSets:rows.map(s=>({...s,done:!!s.done}))})}a.logbook=output;if(persist()){originalWorkout=JSON.stringify(workout);stopTrainingTicker();stopRestInterval();restTimer.remaining=restTimer.duration;hide('trainingModal')}}
 // Timer controls and additional training listeners
 if($('openTimerBtn'))$('openTimerBtn').addEventListener('click',openRestTimerModal);
 if($('closeTimerBtn'))$('closeTimerBtn').addEventListener('click',closeRestTimerModal);
 if($('restMinusBtn'))$('restMinusBtn').addEventListener('click',()=>adjustTimer(-15));
 if($('restPlusBtn'))$('restPlusBtn').addEventListener('click',()=>adjustTimer(15));
-if($('restSkipBtn'))$('restSkipBtn').addEventListener('click',()=>{restTimer.remaining=restTimer.duration;stopRestInterval();syncRestUi()});
+if($('restSkipBtn'))$('restSkipBtn').addEventListener('click',()=>{resetRestTimer()});
 if($('timerMinus10Btn'))$('timerMinus10Btn').addEventListener('click',()=>adjustTimer(-10));
 if($('timerPlus10Btn'))$('timerPlus10Btn').addEventListener('click',()=>adjustTimer(10));
-if($('timerStartBtn'))$('timerStartBtn').addEventListener('click',toggleTimerStart);
+if($('timerStartBtn'))$('timerStartBtn').addEventListener('click',()=>{
+  toggleTimerStart();
+  saveLiveWorkoutSession();
+});
+$('timerResetBtn').addEventListener('click',resetRestTimer);
 document.querySelectorAll('.timer-tab').forEach(btn=>btn.addEventListener('click',()=>setTimerMode(btn.dataset.timermode)));
 syncRestUi();
 
@@ -1852,6 +1667,75 @@ $('restDockHandle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='
  dock.addEventListener('pointerup',e=>{if(pointer===e.pointerId&&e.clientY-y>35)setRestDockCollapsed(true);pointer=null},{passive:true});
  dock.addEventListener('pointercancel',()=>{pointer=null},{passive:true});
 })();
+function moveExercise(from,to){
+  if(from===to||to<0||to>=workout.length)return false;
+  const [exercise]=workout.splice(from,1);
+  workout.splice(to,0,exercise);
+  renderWorkout();
+  return true;
+}
+(function enableExerciseReordering(){
+  const list=$('trainingEntries'),sheet=list.closest('.training-sheet');
+  let drag=null;
+  function markDrop(){
+    const cards=Array.from(list.querySelectorAll('[data-ex]'));
+    const target=cards.find(card=>drag.y<card.getBoundingClientRect().top+card.offsetHeight/2);
+    const marker=target||cards.at(-1),after=!target;
+    drag.marker?.classList.remove('drop-before','drop-after');
+    marker.classList.add(after?'drop-after':'drop-before');
+    drag.marker=marker;
+    const boundary=Number(marker.dataset.ex)+(after?1:0);
+    drag.to=boundary-(drag.from<boundary?1:0);
+  }
+  function scrollWhileDragging(){
+    if(!drag?.active)return;
+    const visible=sheet.getBoundingClientRect();
+    const edge=62;
+    if(drag.y<visible.top+edge)sheet.scrollTop-=12;
+    if(drag.y>visible.bottom-edge)sheet.scrollTop+=12;
+    markDrop();
+    drag.frame=requestAnimationFrame(scrollWhileDragging);
+  }
+  list.addEventListener('pointerdown',event=>{
+    const grip=event.target.closest('.exercise-grip');
+    if(!grip||!event.isPrimary||event.button!==0||workout.length<2||drag)return;
+    const card=grip.closest('[data-ex]');
+    grip.setPointerCapture(event.pointerId);
+    drag={pointer:event.pointerId,card,from:Number(card.dataset.ex),y:event.clientY,active:false};
+    drag.hold=setTimeout(()=>{
+      drag.active=true;
+      card.classList.add('dragging');
+      scrollWhileDragging();
+    },220);
+  });
+  list.addEventListener('pointermove',event=>{
+    if(drag?.pointer===event.pointerId)drag.y=event.clientY;
+  });
+  function endDrag(event){
+    if(drag?.pointer!==event.pointerId)return;
+    if(drag.active&&event.type==='pointerup'){
+      drag.y=event.clientY;
+      markDrop();
+    }
+    const {hold,frame,card,marker,from,to,active}=drag;
+    drag=null;
+    clearTimeout(hold);
+    cancelAnimationFrame(frame);
+    card.classList.remove('dragging');
+    marker?.classList.remove('drop-before','drop-after');
+    if(active&&event.type==='pointerup')moveExercise(from,to);
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])list.addEventListener(type,endDrag);
+  list.addEventListener('keydown',event=>{
+    const grip=event.target.closest('.exercise-grip');
+    if(!grip||!['ArrowUp','ArrowDown'].includes(event.key))return;
+    event.preventDefault();
+    const from=Number(grip.closest('[data-ex]').dataset.ex);
+    const to=from+(event.key==='ArrowUp'?-1:1);
+    if(moveExercise(from,to))list.querySelector(`[data-ex="${to}"] .exercise-grip`).focus();
+  });
+})();
+
 // Persist seconds while Safari throttles the page; wall-clock timestamps ensure correct recovery.
 window.addEventListener('pagehide',()=>saveLiveWorkoutSession());
 restoreLiveWorkoutSession();
