@@ -1284,6 +1284,10 @@ body{overflow-x:hidden}
 @media (prefers-reduced-motion:no-preference){.v12-chart .v12-line{animation-duration:400ms!important}}
 @media (prefers-reduced-motion:reduce){.hevy-grid-row,.v13-swipe-shell>.hevy-grid-row,.hevy-grid-row.v13-unchecked .hevy-check,.v13-swipe-shell.v13-new-set,.v13-swipe-shell.v13-removing,.v13-reset-timer,#breakdownModal.overlay.v12-sheet-on.active>.sheet,.breakdown-client[open] .breakdown-positions{animation:none!important;transition:none!important}}
 
+
+/* Kleine, dauerhafte Versionsanzeige neben dem App-Label. */
+.pt-version-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pt-version-badge{display:inline-flex;align-items:center;justify-content:center;letter-spacing:.15px;font-size:9px;line-height:1;font-weight:800;color:#6B4A33;background:rgba(107,74,51,.10);border:1px solid rgba(107,74,51,.13);padding:4px 6px;border-radius:6px;white-space:nowrap}
 </style>
  </head>
  <body>
@@ -1291,8 +1295,8 @@ body{overflow-x:hidden}
    <div class="wrap">
     <div class="top">
      <div>
-      <div class="eyebrow">
-       PERSONAL TRAINING
+      <div class="eyebrow pt-version-heading">
+       <span>PERSONAL TRAINING</span><span class="pt-version-badge" aria-label="Version 13">V13</span>
       </div>
       <h1 class="h1">
        Kalender
