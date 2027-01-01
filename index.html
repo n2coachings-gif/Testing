@@ -8,7 +8,7 @@
   <meta content="PT Studio" name="apple-mobile-web-app-title"/>
   <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
   <title>
-   PT Studio · V12
+   PT Studio · V13
   </title>
   <style>
    :root {
@@ -1249,6 +1249,41 @@ body{overflow-x:hidden}
 @media (prefers-reduced-motion:no-preference){.v12-chart .v12-line{animation:v12-draw 520ms var(--v12-motion) both}@keyframes v12-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
 @media(prefers-reduced-motion:reduce){.view.v12-enter .wrap,#appointments.v12-day-in > *,.hevy-grid-row.v12-set-enter,#v12Toast,.overlay.v12-sheet-on.active,.overlay.v12-sheet-on.active > .sheet{animation:none!important}.nav-inner.nav-two-tabs::before{transition:none!important}}
 
+
+/* ===== V13: balanced bidirectional motion and nonblocking swipe-to-delete ===== */
+.training-body-visual{display:none!important}
+.training-stats-card{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.training-stat{min-width:0}
+/* Fast but perceptible, respecting motion preferences. */
+.hevy-grid-row{transition:background-color 195ms ease-out,box-shadow 195ms ease-out!important}
+.hevy-grid-row.v11-completed{animation-duration:285ms!important}
+.hevy-grid-row.v11-completed .hevy-check,.hevy-grid-row.v13-unchecked .hevy-check{animation:none!important}
+@keyframes v13-uncheck{0%{transform:scale(1.09);opacity:1}50%{transform:scale(.88);opacity:.62}100%{transform:scale(1);opacity:1}}
+.hevy-grid-row.v12-set-enter{animation:none!important}
+.v13-swipe-shell.v13-new-set{animation:v13-set-added 225ms cubic-bezier(.22,1,.36,1) both}
+@keyframes v13-set-added{0%{opacity:0;transform:translateY(-13px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+/* Row and delete action exist in the DOM; only the row moves horizontally. */
+.v13-swipe-shell{position:relative;isolation:isolate;border-radius:13px;overflow:hidden;margin-bottom:9px;min-width:0;touch-action:pan-y}
+.v13-swipe-shell>.hevy-grid-row{margin-bottom:0!important;position:relative;z-index:1;transform:translate3d(0,0,0);background:#F4F2EF;transition:transform 185ms cubic-bezier(.22,1,.36,1), background-color 200ms ease-out!important}
+.v13-swipe-shell>.hevy-grid-row.done{background:#E4F2E3}
+.v13-swipe-shell.v13-revealed>.hevy-grid-row{transform:translate3d(-79px,0,0)}
+.v13-delete-set{position:absolute;z-index:0;right:0;top:0;bottom:0;border:0;border-radius:0 12px 12px 0;background:#B84D4C;color:white;font-size:12px;font-weight:800;min-width:80px;padding:0 7px;display:grid;place-items:center;align-content:center;gap:3px;touch-action:manipulation}
+.v13-delete-set svg{width:18px;height:18px}
+.v13-swipe-shell.v13-removing{pointer-events:none;animation:v13-set-remove 170ms ease-in both}
+@keyframes v13-set-remove{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-26px)}}
+.v13-reset-timer{display:block;width:max-content;min-width:136px;max-width:80%;margin:16px auto 0;border:1px solid #D0CCCA;border-radius:999px;background:#E8E8E8;color:#654833;padding:11px 22px;font-size:14px;font-weight:750;touch-action:manipulation;transition:background 155ms ease,transform 155ms ease}
+.v13-reset-timer:active{transform:scale(.97);background:#D8D5D2}
+/* Earnings details: enough displacement to read as intentional, not sluggish. */
+#breakdownModal.overlay.v12-sheet-on.active:not(.v12-closing)>.sheet{animation:v13-details-enter 250ms cubic-bezier(.22,1,.36,1) both!important}
+#breakdownModal.overlay.v12-sheet-on.v12-closing>.sheet{animation:v13-details-exit 155ms cubic-bezier(.4,0,1,1) both!important}
+@keyframes v13-details-enter{from{opacity:.64;transform:translate3d(0,42px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes v13-details-exit{from{opacity:1;transform:translateY(0)}to{opacity:.65;transform:translateY(30px)}}
+.breakdown-client[open] .breakdown-positions{animation:v13-breakdown-expand 190ms cubic-bezier(.22,1,.36,1) both}
+@keyframes v13-breakdown-expand{from{opacity:.35;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+/* Slightly shorter interactive progress curve. */
+@media (prefers-reduced-motion:no-preference){.v12-chart .v12-line{animation-duration:400ms!important}}
+@media (prefers-reduced-motion:reduce){.hevy-grid-row,.v13-swipe-shell>.hevy-grid-row,.hevy-grid-row.v13-unchecked .hevy-check,.v13-swipe-shell.v13-new-set,.v13-swipe-shell.v13-removing,.v13-reset-timer,#breakdownModal.overlay.v12-sheet-on.active>.sheet,.breakdown-client[open] .breakdown-positions{animation:none!important;transition:none!important}}
+
 </style>
  </head>
  <body>
@@ -1544,6 +1579,7 @@ body{overflow-x:hidden}
      <button class="timer-start-btn" id="timerStartBtn">Starten</button>
      <button class="timer-side-btn" id="timerPlus10Btn">+10</button>
     </div>
+    <button class="v13-reset-timer" id="timerResetBtn" type="button" aria-label="Timer zurücksetzen">↺ Reset</button>
    </section>
   </div>
   <div class="overlay" id="pickerModal">
@@ -1894,7 +1930,7 @@ $('newAppointment').addEventListener('click',()=>openAppointment());$('backupBtn
 $('days').addEventListener('click',e=>{let b=e.target.closest('[data-day]');if(b)setCalendarDate(b.dataset.day)});
 $('appointments').addEventListener('click',e=>{let b=e.target.closest('[data-act]'),card=b?.closest('[data-id]');if(b&&card)handleAppointment(card.dataset.id,b.dataset.act)});
 $('deleteFromEditBtn').addEventListener('click',()=>{if(!editingId)return;const id=editingId;handleAppointment(id,'delete');if(!appointments.some(a=>a.id===id))hide('appointmentModal')});
-$('resumeWorkoutBtn').addEventListener('click',resumeLiveWorkout);
+$('resumeWorkoutBtn').addEventListener('click',()=>resumeLiveWorkout());
 
 $('breakdownGoBilling').addEventListener('click',()=>{
   hide('breakdownModal');
@@ -2833,6 +2869,134 @@ function selectV12ChartPoint(el){
  chart.querySelector('.v12-chart-date').textContent=data.date;
  chart.querySelector('.v12-chart-value').textContent=data.value+(data.detail?' · '+data.detail:'');
 }
+
+
+/* === V13: targeted refinements; no changes to persistent schemas === */
+// Financial display previously returned early when a completed session was undone.
+// Track visual amount separately because legacy rendering writes the target first.
+const v13EarningsFrames=new Map();
+tweenMoney=function(id){
+ const el=$(id);if(!el)return;
+ const amount=openTotal().reduce((s,a)=>s+(Number(a.earnings)||0),0);
+ const visual=Number(el.dataset.v13Visual ?? el.dataset.v11Amount ?? amount);
+ const from=Number.isFinite(visual)?visual:amount;
+ el.dataset.v11Amount=String(amount);
+ const old=v13EarningsFrames.get(id);if(old)cancelAnimationFrame(old);
+ if(prefersReduced()||Math.abs(amount-from)<.005){el.textContent=cash(amount);el.dataset.v13Visual=String(amount);v13EarningsFrames.delete(id);return}
+ const began=performance.now(),duration=400,change=amount-from;
+ function advance(now){
+  const t=Math.min(1,(now-began)/duration),ease=1-Math.pow(1-t,3);
+  const v=from+change*ease;
+  el.textContent=cash(v);el.dataset.v13Visual=String(v);
+  if(t<1)v13EarningsFrames.set(id,requestAnimationFrame(advance));
+  else{el.textContent=cash(amount);el.dataset.v13Visual=String(amount);v13EarningsFrames.delete(id)}
+ }
+ v13EarningsFrames.set(id,requestAnimationFrame(advance));
+};
+// Only three KPIs; remove the now-superfluous silhouettes.
+document.querySelector('.training-body-visual')?.remove();
+// The countdown resets to its selected length; the stopwatch resets to 00:00.
+$('timerResetBtn').addEventListener('click',()=>{
+ stopRestInterval();
+ restTimer.remaining=restTimer.mode==='stopwatch'?0:restTimer.duration;
+ syncRestUi();saveLiveWorkoutSession();
+ if(!prefersReduced())$('timerModalValue')?.animate([{opacity:.55,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:195,easing:'ease-out'});
+});
+// Mount a swipe rail around each existing set, without replacing input elements.
+function mountSetSwipeRailsV13(){
+ $('trainingEntries').querySelectorAll('.hevy-grid-row[data-set]:not([data-v13-mounted])').forEach(row=>{
+  row.dataset.v13Mounted='1';
+  const shell=document.createElement('div');shell.className='v13-swipe-shell';if(row.classList.contains('v12-set-enter'))shell.classList.add('v13-new-set');
+  const btn=document.createElement('button');btn.type='button';btn.className='v13-delete-set';
+  btn.setAttribute('aria-label','Satz nach links wischen und löschen');
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Löschen</span>';
+  row.parentNode.insertBefore(shell,row);shell.append(btn,row);
+  const touch={active:false,x:0,y:0,dx:0,horizontal:false};
+  shell.addEventListener('touchstart',ev=>{
+   if(ev.touches.length!==1||ev.target.closest('select,button')){touch.active=false;return}
+   touch.active=true;touch.x=ev.touches[0].clientX;touch.y=ev.touches[0].clientY;touch.dx=0;touch.horizontal=false;
+  },{passive:true});
+  shell.addEventListener('touchmove',ev=>{
+   if(!touch.active||ev.touches.length!==1)return;
+   const dx=ev.touches[0].clientX-touch.x,dy=ev.touches[0].clientY-touch.y;
+   if(!touch.horizontal){
+    if(Math.abs(dy)>11&&Math.abs(dy)>Math.abs(dx)){touch.active=false;return}
+    if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.3)touch.horizontal=true;
+   }
+   if(touch.horizontal){touch.dx=dx;row.style.transition='none';row.style.transform=`translate3d(${Math.max(-79,Math.min(0,(shell.classList.contains('v13-revealed')?-79:0)+dx))}px,0,0)`}
+  },{passive:true});
+  shell.addEventListener('touchend',()=>{
+   if(!touch.active)return;touch.active=false;
+   if(touch.horizontal){
+    if(touch.dx< -48)shell.classList.add('v13-revealed');
+    if(touch.dx>32)shell.classList.remove('v13-revealed');
+   }
+   row.style.transition='';row.style.transform='';
+  },{passive:true});
+  shell.addEventListener('touchcancel',()=>{touch.active=false;row.style.transition='';row.style.transform=''}, {passive:true});
+ });
+}
+const v13PreviousRenderWorkout=renderWorkout;
+renderWorkout=function(){v13PreviousRenderWorkout();mountSetSwipeRailsV13()};
+// Deleting one set locally avoids wiping other input focus, row state and scroll.
+function deleteWorkoutSetV13(i,j,shell){
+ const ex=workout[i],rows=ex&&getExerciseRows(ex),row=shell?.querySelector('.hevy-grid-row');
+ if(!rows||!row||j<0||j>=rows.length)return;
+ if(shell.classList.contains('v13-removing'))return;
+ shell.classList.add('v13-removing');
+ const finalize=()=>{
+  if(!shell.isConnected)return;
+  rows.splice(j,1);shell.remove();
+  const card=$('trainingEntries').querySelector(`[data-ex="${i}"]`);
+  if(card){card.querySelectorAll('.hevy-grid-row[data-set]').forEach((item,k)=>{
+    item.dataset.set=String(k);item.querySelector('.hevy-set-no').textContent=String(k+1);
+    item.querySelector('.hevy-check')?.setAttribute('aria-label',`Satz ${k+1} abschließen`);
+   });
+   const counter=card.querySelector('.training-variant > span');if(counter)counter.textContent=`${rows.length} Sätze`;
+  }
+  updateTrainingStats();saveLiveWorkoutSession();showToast('Satz gelöscht');
+ };
+ if(prefersReduced())finalize();else setTimeout(finalize,170);
+}
+// Capture prevents the older exercise click delegate from acting on the delete button.
+$('trainingEntries').addEventListener('click',e=>{
+ const button=e.target.closest('.v13-delete-set');if(!button)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const shell=button.closest('.v13-swipe-shell'),card=button.closest('[data-ex]');
+ // The card is a sibling ancestor of the shell; the set index is stored on the row.
+ const exercise=Number(shell?.closest('[data-ex]')?.dataset.ex),index=Number(shell?.querySelector('[data-set]')?.dataset.set);
+ if(Number.isInteger(exercise)&&Number.isInteger(index))deleteWorkoutSetV13(exercise,index,shell);
+},true);
+// Symmetric set completion: checking and unchecking are both visible but restrained.
+const v13PreviousExerciseAction=exerciseAction;
+exerciseAction=function(i,action,setIndex){
+ if(action==='toggleDone'){
+  const ex=workout[i],row=ex&&getExerciseRows(ex)[setIndex];if(!row)return;
+  row.done=!row.done;
+  const el=$('trainingEntries').querySelector(`[data-ex="${i}"] [data-set="${setIndex}"]`);
+  if(el){
+   el.classList.remove('v13-unchecked','v11-completed');
+   el.classList.toggle('done',row.done);
+   el.querySelector('.hevy-check')?.setAttribute('aria-pressed',String(row.done));
+   if(!prefersReduced()){
+    void el.offsetWidth;
+    el.classList.add(row.done?'v11-completed':'v13-unchecked');
+    el.querySelector('.hevy-check')?.animate(row.done?[{transform:'scale(.82)'},{transform:'scale(1.09)'},{transform:'scale(1)'}]:[{transform:'scale(1.08)'},{transform:'scale(.88)'},{transform:'scale(1)'}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'});
+   }
+  }
+  if(row.done)startRestTimer(ex.restSeconds||180);
+  updateTrainingStats();saveLiveWorkoutSession();return;
+ }
+ const before=(action==='addSet')?getExerciseRows(workout[i]||{}).length:null;
+ const result=v13PreviousExerciseAction(i,action,setIndex);
+ if(action==='addSet'){
+  mountSetSwipeRailsV13();
+  // The new row receives a lightweight local CSS animation.
+ }
+ return result;
+};
+// Make the details sheet responsive in both directions. Existing v12 show/hide
+// infrastructure remains responsible for safety and scroll containment.
 
 // Persist seconds while Safari throttles the page; wall-clock timestamps ensure correct recovery.
 window.addEventListener('pagehide',()=>saveLiveWorkoutSession());
