@@ -8,7 +8,7 @@
   <meta content="PT Studio" name="apple-mobile-web-app-title"/>
   <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
   <title>
-   PT Studio · V9
+   PT Studio · V12
   </title>
   <style>
    :root {
@@ -1113,6 +1113,142 @@ html, body { touch-action:auto!important; }
 .reorder-row.dragging{box-shadow:0 12px 30px rgba(0,0,0,.2)}
 @media (max-width:380px){.reorder-row{gap:7px}.reorder-grip{min-width:40px;width:40px}.reorder-avatar{min-width:32px;width:32px;height:36px}}
 
+
+/* ===== PT Studio V11: subtle motion, measurement modes and smart library ===== */
+#libraryManagerModal{z-index:91}
+#exerciseEditorModal{z-index:95}
+#historyModal{z-index:105}
+:root { --v11-ease:cubic-bezier(.2,.8,.2,1); --v11-teal:#00C2B8; }
+@keyframes v11-check {0%{transform:scale(.62);opacity:.2}55%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes v11-row-done {0%{box-shadow:0 0 0 0 rgba(0,194,184,.35)}70%{box-shadow:0 0 0 7px rgba(0,194,184,0)}100%{box-shadow:none}}
+@keyframes v11-rise {from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes v11-day {0%{transform:scale(.94)}65%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes v11-banner {from{opacity:0;transform:translate(-50%,18px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.day{transition:background .22s var(--v11-ease),border-color .22s var(--v11-ease),color .22s var(--v11-ease)}
+.day.active{animation:v11-day .28s var(--v11-ease)}
+.days{scroll-snap-type:x proximity;scroll-padding-inline:44%}
+.day{scroll-snap-align:center}
+.active-workout-banner:not(.hidden){animation:v11-banner .3s var(--v11-ease) both}
+.training-stop-btn,.training-add-exercise,.btn{transition:transform .16s ease,background .2s ease}
+.training-stop-btn:active,.training-add-exercise:active,.btn:active{transform:scale(.97)}
+.hevy-grid-row,.hevy-check{transition:background .22s ease,border-color .22s ease,color .2s ease}
+.hevy-grid-row.v11-completed{animation:v11-row-done .42s ease-out}
+.hevy-grid-row.v11-completed .hevy-check{animation:v11-check .28s var(--v11-ease)}
+.training-rest-progress span{transition:width .25s linear}
+.timer-ring{--timer-progress:100%;border:0!important;position:relative;background:conic-gradient(var(--v11-teal) var(--timer-progress),#CED3D4 0)!important;isolation:isolate}
+.timer-ring:before{content:'';position:absolute;inset:14px;border-radius:50%;background:#F3F2EF;z-index:-1}
+.timer-ring-value{z-index:1}
+.reorder-row{transition:box-shadow .16s ease,background .16s ease,border-color .16s ease;will-change:transform}
+.reorder-row.dragging{transform:scale(1.015);box-shadow:0 13px 32px rgba(68,45,29,.19)!important;z-index:10}
+.reorder-row.selected{animation:v11-rise .22s ease-out}
+/* Compact customer-aware library */
+.picker-quickbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0 12px}
+.picker-client{font-weight:750;color:#6B4A33;font-size:12px}
+.picker-manage{border:1px solid #D7D1CA;border-radius:11px;background:#E9E8E6;color:#60452F;padding:9px 11px;font-size:12px;font-weight:750}
+.picker-heading{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#807469;margin:16px 0 7px}
+.picker-section{padding:0 2px 6px}
+.picker-option{display:flex;gap:10px;align-items:center;padding:11px 6px;border-bottom:1px solid #E8E3DD;min-height:58px}
+.picker-option:last-child{border-bottom:0}
+.picker-icon{display:grid;place-items:center;flex:0 0 37px;height:37px;border-radius:12px;background:#ECECEA;color:#694A33;font-size:12px;font-weight:800}
+.picker-option-main{flex:1;min-width:0}
+.picker-option-main strong{display:block;color:#3E3026;font-size:14px;overflow-wrap:anywhere}
+.picker-option-main small{display:block;color:#857D75;font-size:11px;margin-top:3px}
+.picker-use{background:#D8F4F0;color:#007E76;border:0;border-radius:10px;min-height:36px;padding:8px 11px;font-weight:800;font-size:12px;flex-shrink:0}
+.v11-ex-mode{border:1px solid #CFD0CF;background:#EDEBE9;color:#6A4D36;border-radius:10px;padding:7px 10px;font-size:11px;font-weight:750;text-align:left;max-width:100%}
+.v11-mode-hint{font-size:11px;color:#87796F;margin-top:2px}
+.hevy-grid-row input.hevy-input:focus{border-color:var(--v11-teal);outline:2px solid rgba(0,194,184,.1)}
+.hevy-grid-row input.v11-position{font-size:14px;min-width:0;text-overflow:ellipsis}
+.v11-unit-cell{display:grid;place-items:center;color:#6D635C;font-size:12px;font-weight:750}
+.v11-unit-picker{font-size:16px;border:0;border-radius:10px;background:#E8E8E7;color:#473B30;padding:8px 3px;width:100%;min-height:38px}
+.v11-mode-head .hevy-prev{font-size:12px}
+.v11-library-sheet{max-height:94dvh}
+.v11-library-controls{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.v11-library-filter{display:flex;gap:9px}
+.v11-library-filter .field{flex:1;min-width:0}
+.v11-library-group{margin:12px 0 17px}
+.v11-library-group h3{margin:0 0 10px;color:#6B4A33;font-size:13px}
+.v11-library-row{display:flex;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid #E4DFDA}
+.v11-library-row strong{display:block;font-size:13px;overflow-wrap:anywhere;color:#392D24}
+.v11-library-row small{color:#82776D;font-size:11px}
+.v11-library-row .v11-lib-actions{display:flex;gap:5px;flex-shrink:0}
+.v11-lib-actions button{border:0;border-radius:9px;padding:8px 9px;background:#EDEDEB;color:#654B39;font-size:12px;font-weight:700}
+.v11-lib-actions button.primary{background:#DCF5F2;color:#008A83}
+.v11-editor-hint{font-size:12px;color:#766B61;line-height:1.55;margin-top:8px}
+.v11-mode-option{display:flex;align-items:center;gap:12px;padding:14px 12px;border:1px solid #DDD8D2;border-radius:13px;background:#fff;margin:8px 0;cursor:pointer}
+.v11-mode-option input{width:18px;height:18px;accent-color:#00A99F}
+.v11-mode-option span{font-size:13px;font-weight:750;color:#4B3A2D}
+.v11-mode-option small{display:block;margin-top:4px;color:#877C72;font-size:11px;font-weight:400}
+.v11-history-chart{width:100%;height:auto;max-height:210px}
+.v11-measure-badge{display:inline-block;background:#D9F3F0;color:#007F77;border-radius:7px;font-size:10px;font-weight:750;padding:4px 7px;margin-left:6px;vertical-align:middle}
+.v11-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom));background:#45301F;color:white;padding:11px 16px;border-radius:999px;z-index:125;box-shadow:0 12px 24px #34241830;font-size:12px;font-weight:750;pointer-events:none;animation:v11-rise .25s ease-out}
+@media (max-width:380px){.picker-option-main strong{font-size:13px}.picker-option{gap:7px}.v11-ex-mode{max-width:150px}.hevy-grid-row{gap:4px}.v11-unit-picker{padding:6px 0}}
+@media (prefers-reduced-motion:reduce){.active-workout-banner:not(.hidden),.day.active,.hevy-grid-row.v11-completed,.hevy-grid-row.v11-completed .hevy-check,.v11-toast,.reorder-row.selected{animation:none!important}.reorder-row,.hevy-grid-row,.hevy-check,.training-stop-btn,.training-add-exercise,.btn{transition:none!important}}
+
+
+
+/* ===== V12: motion that never traps native iOS scrolling ===== */
+:root { --v12-motion:cubic-bezier(.22,1,.36,1); --v12-speed:220ms }
+html,body{overscroll-behavior-x:none}
+body{overflow-x:hidden}
+#calendar .wrap,#billing .wrap{min-width:0}
+#calendar .days{scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+#calendar .days::-webkit-scrollbar{display:none}
+#appointments{touch-action:pan-y;min-height:44px}
+#appointments.v12-day-in > *{animation:v12-appointments-in 205ms var(--v12-motion) both}
+@keyframes v12-appointments-in{from{opacity:.55;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+/* Avoid giving all exercises a permanent compositor layer (memory/scroll jank). */
+.reorder-row{will-change:auto}
+.reorder-row.dragging{will-change:transform}
+.training-exercise,.hevy-grid-row,.training-stack{content-visibility:visible}
+.training-sheet,.reorder-list,#pickerList,.v11-library-sheet,.sheet{ -webkit-overflow-scrolling:touch }
+/* Tab selection glides inside the existing two-button nav. */
+.nav-inner.nav-two-tabs{position:relative;isolation:isolate}
+.nav-inner.nav-two-tabs::before{content:'';position:absolute;top:3px;bottom:3px;left:2px;width:calc(50% - 3px);border:1px solid rgba(107,74,51,.13);background:rgba(107,74,51,.12);border-radius:16px;z-index:-1;transform:translateX(0);transition:transform 245ms var(--v12-motion)}
+.nav-inner.nav-two-tabs.v12-billing::before{transform:translateX(calc(100% + 4px))}
+.nav-inner.nav-two-tabs .tab.active{background:transparent!important;box-shadow:none!important;transition:color 190ms ease}
+.view.v12-enter .wrap{animation:v12-view-enter 220ms var(--v12-motion) both}
+@keyframes v12-view-enter{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+/* Bottom sheets animate only translate/opacity; no global touch locks. */
+.overlay.v12-sheet-on.active{animation:v12-backdrop-in 200ms ease-out both}
+.overlay.v12-sheet-on.active > .sheet{animation:v12-sheet-enter 240ms var(--v12-motion) both;transform-origin:center bottom}
+.overlay.v12-sheet-on.v12-closing{pointer-events:none;animation:v12-backdrop-out 155ms ease-in both}
+.overlay.v12-sheet-on.v12-closing > .sheet{animation:v12-sheet-exit 155ms ease-in both}
+.overlay.v12-sheet-on > .sheet:before{content:'';display:block;width:40px;height:4px;background:rgba(107,74,51,.24);border-radius:20px;margin:0 auto 10px}
+@keyframes v12-backdrop-in{from{background:rgba(20,21,24,0)}to{background:rgba(23,32,40,.53)}}
+@keyframes v12-backdrop-out{to{opacity:0}}
+@keyframes v12-sheet-enter{from{opacity:.8;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes v12-sheet-exit{to{opacity:.7;transform:translateY(25px)}}
+.overlay.v12-sheet-on > .sheet > .sheethead{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* Search results remain mounted. Toggle hidden instead of replacing all rows. */
+#pickerList .picker-option[hidden],#pickerList .picker-section[hidden],#pickerList .v12-picker-empty[hidden]{display:none!important}
+#pickerList .picker-section{contain:layout style}
+#pickerList .picker-option:active{background:rgba(0,194,184,.07);border-radius:10px}
+/* Adding a single set is a local update, not a full workout rebuild. */
+.hevy-grid-row.v12-set-enter{animation:v12-set-enter 240ms var(--v12-motion) both}
+@keyframes v12-set-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+/* Compact confirmation that does not cover the iOS keyboard. */
+#v12Toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:140;pointer-events:none;max-width:min(90vw,360px);padding:11px 16px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:#423023;color:#fff;box-shadow:0 12px 30px rgba(39,29,18,.2);font-size:13px;font-weight:750;display:flex;align-items:center;gap:8px;white-space:nowrap;animation:v12-toast-in 200ms var(--v12-motion) both}
+#v12Toast.v12-leave{animation:v12-toast-out 140ms ease-in both}
+@keyframes v12-toast-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes v12-toast-out{to{opacity:0;transform:translate(-50%,8px)}}
+/* Interactive progress charts; no dependency and no web access. */
+.v12-chart{margin:8px 0 0}
+.v12-chart-tools{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}
+.v12-chart-metric{border:1px solid #D9D4CF;border-radius:999px;background:#F2EFEC;color:#6B4A33;padding:8px 11px;font-size:12px;font-weight:750;touch-action:manipulation}
+.v12-chart-metric.active{background:#6B4A33;color:white;border-color:#6B4A33}
+.v12-chart-plot{background:linear-gradient(180deg,#F9F8F6,#F5F1EC);border:1px solid #E8E2DC;border-radius:15px;padding:8px 8px 0;overflow:hidden}
+.v12-chart-svg{width:100%;height:auto;max-height:236px;display:block;touch-action:pan-y}
+.v12-chart-svg .v12-hit{cursor:pointer;outline:none}
+.v12-chart-svg .v12-hit:focus-visible .v12-chart-dot{stroke:#6B4A33;stroke-width:3}
+.v12-chart-svg .v12-hit.is-selected .v12-chart-dot{fill:#00A89E;r:6}
+.v12-chart-svg .v12-line{stroke:#00A89E;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:1;stroke-dashoffset:0}
+.v12-chart-info{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:11px 12px 12px;color:#644A36;font-size:12px;min-height:55px}
+.v12-chart-info strong{display:block;color:#422E21;font-size:15px}
+.v12-chart-info small{color:#85786B}
+.v12-chart-hint{margin:9px 2px 0;color:#7D736A;font-size:11px}
+@media (prefers-reduced-motion:no-preference){.v12-chart .v12-line{animation:v12-draw 520ms var(--v12-motion) both}@keyframes v12-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+@media(prefers-reduced-motion:reduce){.view.v12-enter .wrap,#appointments.v12-day-in > *,.hevy-grid-row.v12-set-enter,#v12Toast,.overlay.v12-sheet-on.active,.overlay.v12-sheet-on.active > .sheet{animation:none!important}.nav-inner.nav-two-tabs::before{transition:none!important}}
+
 </style>
  </head>
  <body>
@@ -1173,7 +1309,7 @@ html, body { touch-action:auto!important; }
      <span class="chip" id="dayLabel">
      </span>
     </div>
-    <div class="stack" id="appointments">
+    <div class="stack" id="appointments" tabindex="0" aria-label="Termine, nach links oder rechts wischen um Tage zu wechseln">
     </div>
    </div>
   </main>
@@ -1423,11 +1559,35 @@ html, body { touch-action:auto!important; }
      </span>
     </div>
     <input class="field" id="pickerSearch" placeholder="Übung suchen oder erstellen"/>
+    <div class="picker-quickbar"><span class="picker-client" id="pickerClientLabel">Übungen auswählen</span><button type="button" class="picker-manage" id="openLibraryManagerBtn">Bibliothek verwalten</button></div>
+
     <div class="card" id="pickerList" style="margin-top:12px;max-height:48vh;overflow:auto">
     </div>
     <button class="btn secondary" id="customPickerBtn" style="width:100%;margin-top:12px">
      + Eigene Übung erstellen
     </button>
+   </section>
+  </div>
+
+  <div class="overlay" id="exerciseEditorModal" role="dialog" aria-modal="true" aria-labelledby="exerciseEditorTitle">
+   <section class="sheet" style="max-height:92dvh;overflow-y:auto">
+    <div class="sheethead"><button class="btn text" id="exerciseEditorCancel" type="button">Zurück</button><h2 id="exerciseEditorTitle">Übung bearbeiten</h2><button class="btn text" id="exerciseEditorSave" type="button">Sichern</button></div>
+    <label class="flabel" for="exerciseEditorName">Übungsname</label>
+    <input class="field" id="exerciseEditorName" type="text" placeholder="z. B. Rudern neutral" autocomplete="off" />
+    <div class="v11-editor-hint" id="exerciseEditorSuggestion">Nutze möglichst den gleichen Namen wie beim letzten Training, damit der Verlauf zusammenbleibt.</div>
+    <div class="picker-heading">Leistung erfassen als</div>
+    <label class="v11-mode-option"><input type="radio" name="exerciseMode" value="weight" checked /><div><span>Gewicht + Wiederholungen</span><small>z. B. 35 kg × 12</small></div></label>
+    <label class="v11-mode-option"><input type="radio" name="exerciseMode" value="duration" /><div><span>Dauer – Sekunden / Minuten</span><small>Haltezeiten, Planks oder Cardio</small></div></label>
+    <label class="v11-mode-option"><input type="radio" name="exerciseMode" value="position" /><div><span>Griffposition am Turm + Wiederholungen</span><small>z. B. Position 7 × 12 Wdh.</small></div></label>
+    <p class="v11-editor-hint">Beim Wechsel der Messart bleiben bisher erfasste Werte erhalten. Die Auswertung nutzt jeweils die gewählte Messart.</p>
+   </section>
+  </div>
+  <div class="overlay" id="libraryManagerModal" role="dialog" aria-modal="true" aria-labelledby="libraryManagerTitle">
+   <section class="sheet v11-library-sheet">
+    <div class="sheethead"><button class="btn text" id="closeLibraryManager" type="button">Zurück</button><h2 id="libraryManagerTitle">Übungsbibliothek</h2><button class="btn text" id="newLibraryExerciseBtn" type="button">+ Neu</button></div>
+    <div class="v11-library-controls"><input id="managerSearch" class="field" placeholder="Übung suchen …" type="search" /><select class="field" id="managerClientFilter" aria-label="Nach Kunden filtern"><option value="">Alle Kunden</option></select></div>
+    <div id="managerItems"></div>
+    <p class="v11-editor-hint">Die Namen und Messarten stammen aus deinen lokalen Trainingsdaten. Alte Protokolle werden beim Bearbeiten eines Bibliothekseintrags nicht umbenannt.</p>
    </section>
   </div>
   <div class="overlay" id="historyModal">
@@ -1490,6 +1650,8 @@ html, body { touch-action:auto!important; }
     <p class="hint">
      Deine Daten werden ausschließlich in diesem Browser gespeichert. Erstelle regelmäßig ein JSON-Backup.
     </p>
+    <button type="button" class="btn secondary small" id="libraryFromSettingsBtn" style="margin-bottom:13px">Übungsbibliothek öffnen</button>
+
     <textarea class="field" id="backupText" placeholder="Backup-Text für den Import einfügen" rows="7"></textarea>
     <div class="actions" style="margin-top:12px">
      <button class="btn secondary" id="copyBackupBtn">
@@ -1585,27 +1747,7 @@ function setCalendarDate(date,smooth=true){
   selectedDate=date;
   renderCalendar(smooth);
 }
-function renderCalendar(smooth=false){
-  const open=openTotal();
-  $('calAmount').textContent=cash(open.reduce((v,a)=>v+Number(a.earnings||0),0));
-  $('calCount').textContent=`${open.length} abgeschlossene Stunden`;
-  $('monthLabel').textContent=niceDate(selectedDate,{month:'long',year:'numeric'});
-  $('jumpDate').value=selectedDate;
-  $('dayLabel').textContent=niceDate(selectedDate,{weekday:'short',day:'numeric',month:'short'});
-  const start=dateObj(selectedDate);start.setDate(start.getDate()-14);
-  const counts=new Set(appointments.map(a=>a.date));
-  let h='';
-  for(let i=0;i<35;i++){
-    const d=new Date(start);d.setDate(start.getDate()+i);
-    const date=localDate(d);
-    const hasAppointments=counts.has(date);
-    h+=`<button class="day ${date===selectedDate?'active':''}" type="button" data-day="${date}" aria-pressed="${date===selectedDate}" aria-label="${esc(niceDate(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}"><small>${esc(niceDate(date,{weekday:'short'}).replace('.','').toUpperCase())}</small><b>${d.getDate()}</b><span style="height:5px">${hasAppointments?'<span class="dot" style="display:block"></span>':''}</span></button>`;
-  }
-  $('days').innerHTML=h;
-  const todays=appointments.filter(a=>a.date===selectedDate).sort((a,b)=>String(a.time).localeCompare(String(b.time)));
-  $('appointments').innerHTML=todays.length?todays.map(a=>`<article class="card ap-card" data-id="${esc(a.id)}"><div class="avatar">${esc(a.clientName.slice(0,2).toUpperCase())}</div><div class="grow"><div class="tiny sub">${esc(a.time)} Uhr · ${cash(a.earnings)}</div><h3>${esc(a.clientName)}</h3><div class="row" style="gap:10px;flex-wrap:wrap"><button class="link" data-act="train">Training öffnen ↗</button></div></div><button class="status ${a.completed?'done':''}" data-act="done">${a.billed?'Abgerechnet':a.completed?'Erledigt ✓':'Offen'}</button></article>`).join(''):'<div class="empty">Keine Termine an diesem Tag.</div>';
-  focusSelectedDay(smooth);
-}
+function renderCalendar(smooth=false){ return v12RenderCalendar(smooth); }
 function renderBilling(){const open=openTotal(),ids=new Set(open.map(a=>a.id));billingSelection=new Set([...billingSelection].filter(id=>ids.has(id)));$('billAmount').textContent=cash(open.reduce((v,a)=>v+Number(a.earnings||0),0));$('billCount').textContent=`${open.length} Stunden`;$('openItems').innerHTML=open.length?open.map(a=>`<div class="card row"><input class="check" type="checkbox" data-bill="${esc(a.id)}" ${billingSelection.has(a.id)?'checked':''}><div class="grow"><strong>${esc(a.clientName)}</strong><div class="sub">${niceDate(a.date)} · ${esc(a.time)} Uhr</div></div><strong>${cash(a.earnings)}</strong></div>`).join(''):'<div class="empty">Keine offenen Posten vorhanden.</div>';$('invoiceButton').disabled=!billingSelection.size;$('invoiceButton').textContent=`${billingSelection.size} abrechnen`;
 $('invoices').innerHTML=[...invoices].reverse().map(inv=>`<div class="card" data-invoice="${esc(inv.id)}"><div class="row between"><div><strong>Abrechnung #${esc(String(inv.id).slice(-6))}</strong><div class="sub">${niceDate(inv.date)} · ${inv.items.length} Positionen</div></div><strong>${cash(inv.total)}</strong></div><div class="divider"></div>${inv.items.map(item=>`<div class="row between" style="margin:8px 0"><span class="tiny">${esc(item.clientName)} · ${niceDate(item.date)}</span><span class="tiny">${cash(item.earnings)} <button class="remove" data-invact="removeItem" data-item="${esc(item.appId)}">×</button></span></div>`).join('')}<div class="actions"><button class="btn secondary small" data-invact="pdf">PDF speichern</button><button class="btn secondary small" data-invact="print">Drucken</button><button class="btn text small danger" data-invact="delete">Löschen</button></div></div>`).join('')||'<div class="empty">Noch keine Abrechnungen erstellt.</div>'}
 function catalog(){let m=new Map();personalExercises.filter(n=>typeof n==='string'&&norm(n)).forEach(name=>m.set(norm(name),{name,manual:true,sessions:0,clients:new Set()}));appointments.forEach(a=>(Array.isArray(a.logbook)?a.logbook:[]).forEach(e=>{if(!norm(e.ex))return;let k=norm(e.ex),v=m.get(k)||{name:e.ex,manual:false,sessions:0,clients:new Set()};v.sessions++;v.clients.add(a.clientName);m.set(k,v)}));return [...m.values()].sort((a,b)=>a.name.localeCompare(b.name,'de'))}
@@ -1790,8 +1932,8 @@ $('librarySearch').addEventListener('input',renderLibrary);$('createExercise').a
 $('leaveTraining').addEventListener('click',()=>leaveTraining());$('saveTrainingBtn').addEventListener('click',()=>saveTraining());$('showPickerBtn').addEventListener('click',showPicker);$('showTemplatesBtn').addEventListener('click',showTemplates);
 $('trainingEntries').addEventListener('input',e=>{let field=e.target.dataset.field,card=e.target.closest('[data-ex]');if(!field||!card)return;let ex=workout[Number(card.dataset.ex)],set=e.target.closest('[data-set]');if(set&&ex.isDetailed){ex.detailedSets[Number(set.dataset.set)][field]=e.target.value}else ex[field]=e.target.value});
 $('trainingEntries').addEventListener('click',e=>{let b=e.target.closest('[data-exact]'),card=b?.closest('[data-ex]');if(b&&card)exerciseAction(Number(card.dataset.ex),b.dataset.exact,Number(b.closest('[data-set]')?.dataset.set))});
-$('trainingEntries').addEventListener('input',()=>saveLiveWorkoutSession());
-$('pickerSearch').addEventListener('input',renderPicker);$('pickerList').addEventListener('click',e=>{let b=e.target.closest('[data-picker]'),item=b?.closest('[data-name]');if(b&&item)addExercise(decodeURIComponent(item.dataset.name))});$('customPickerBtn').addEventListener('click',()=>{let name=$('pickerSearch').value.trim()||prompt('Name der neuen Übung:');if(name)addExercise(name)});
+$('trainingEntries').addEventListener('input',scheduleLiveWorkoutAutosave);
+$('pickerSearch').addEventListener('input',()=>renderPicker());$('pickerList').addEventListener('click',e=>{let b=e.target.closest('[data-picker]'),item=b?.closest('[data-name]');if(b&&item)addExercise(decodeURIComponent(item.dataset.name))});$('customPickerBtn').addEventListener('click',()=>{let name=$('pickerSearch').value.trim()||prompt('Name der neuen Übung:');if(name)addExercise(name)});
 $('templateItems').addEventListener('click',e=>{let b=e.target.closest('[data-template]');if(!b||!confirm('Aktuelle Eingaben durch ausgewähltes Training ersetzen?'))return;let a=appointments.find(x=>x.id===b.dataset.template);workout=normalizeWorkoutForOverlay(a?.logbook);hide('templateModal');renderWorkout()});
 $('historyContent').addEventListener('change',e=>{if(e.target.id==='historyClient'){historyFilter=e.target.value;renderHistory()}});
 $('copyBackupBtn').addEventListener('click',exportBackup);$('downloadBackupBtn').addEventListener('click',()=>download(JSON.stringify(backupObject(),null,2),`pt-backup-${localDate(new Date())}.json`,'application/json'));$('importBackupBtn').addEventListener('click',importBackup);
@@ -2039,9 +2181,11 @@ function moveExerciseDrag(e){
  }
  if(!hit||hit===d.row)return;
  const bounds=hit.getBoundingClientRect();
+ const flipBefore=new Map(reorderRows().map(r=>[r,r.getBoundingClientRect()]));
  if(y>bounds.top+bounds.height/2)hit.after(d.row);
  else hit.before(d.row);
  renumberReorderRows();
+ animateReorderShift(flipBefore);
 }
 function endExerciseDrag(e){
  const d=reorderState?.drag;
@@ -2104,6 +2248,591 @@ const previousMinimizeV9=leaveTraining;
 leaveTraining=function(){if($('reorderModal').classList.contains('active'))finishExerciseReorder();previousMinimizeV9()};
 const previousSaveTrainingV9=saveTraining;
 saveTraining=function(){if($('reorderModal').classList.contains('active'))finishExerciseReorder();previousSaveTrainingV9()};
+
+/* ===== PT Studio V11: smart library + animation layer, on top of V10 ===== */
+const EXMETAKEY='pt_pro_v11_exercise_meta';
+let exerciseMeta=(()=>{let o=get(EXMETAKEY);return o&&typeof o==='object'&&!Array.isArray(o)?o:{}})();
+const modeNames={weight:'Gewicht + Wdh.',duration:'Dauer',position:'Griffposition + Wdh.'};
+const correctMode=m=>['weight','duration','position'].includes(m)?m:'weight';
+const prefersReduced=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const safeUnit=u=>u==='min'?'min':'s';
+const displayNumber=(v,d=1)=>Number(v||0).toLocaleString('de-DE',{maximumFractionDigits:d});
+function modeOf(name,entry){
+ if(entry?.mode)return correctMode(entry.mode);
+ if(entry&&(Array.isArray(entry.detailedSets)||entry.isDetailed!==undefined||entry.kg!==undefined)){
+  const sets=entry.detailedSets||[];
+  if(sets.some(s=>s.duration!==undefined&&s.duration!==''))return 'duration';
+  if(sets.some(s=>s.position!==undefined&&s.position!==''))return 'position';
+  return 'weight';
+ }
+ return correctMode(exerciseMeta[norm(name)]?.mode||'weight');
+}
+function metaSave(name,mode){const key=norm(name);if(!key)return;exerciseMeta[key]={...(exerciseMeta[key]||{}),mode:correctMode(mode)};try{localStorage.setItem(EXMETAKEY,JSON.stringify(exerciseMeta))}catch(err){console.warn('Übungsmetadaten:',err)}}
+const v10Persist=persist;
+persist=function(){const ok=v10Persist();if(ok){try{localStorage.setItem(EXMETAKEY,JSON.stringify(exerciseMeta))}catch(err){console.warn(err)}}return ok};
+const v10Backup=backupObject;
+backupObject=function(){return {...v10Backup(),exerciseMeta}};
+importBackup=function(){
+ let b;try{b=JSON.parse($('backupText').value)}catch{return alert('Ungültiger JSON-Text.')}
+ if(!b||!Array.isArray(b.appointments)||!Array.isArray(b.invoices))return alert('Ungültiges Backup-Format.');
+ if(!b.appointments.every(a=>a&&typeof a.id==='string'&&typeof a.clientName==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a.date)&&typeof a.time==='string'&&Array.isArray(a.logbook||[])))return alert('Ungültige Termine im Backup.');
+ if(!b.invoices.every(i=>i&&Array.isArray(i.items)))return alert('Ungültige Abrechnungen im Backup.');
+ if(!confirm(`Backup mit ${b.appointments.length} Terminen importieren und aktuelle Daten ersetzen?`))return;
+ const old={appointments,invoices,deletedAppIds,personalExercises,exerciseMeta};
+ appointments=b.appointments;invoices=b.invoices;deletedAppIds=Array.isArray(b.deletedAppIds)?b.deletedAppIds:[];
+ personalExercises=Array.isArray(b.personalExercises)?b.personalExercises.filter(x=>typeof x==='string'):[];
+ exerciseMeta=b.exerciseMeta&&typeof b.exerciseMeta==='object'&&!Array.isArray(b.exerciseMeta)?b.exerciseMeta:{};
+ billingSelection=new Set(openTotal().map(a=>a.id));
+ if(!persist()){appointments=old.appointments;invoices=old.invoices;deletedAppIds=old.deletedAppIds;personalExercises=old.personalExercises;exerciseMeta=old.exerciseMeta;return}
+ hide('transferModal');showToast('Backup importiert');
+};
+// Preserve all legacy fields and all V11 measurement types during workout restore.
+normalizeWorkoutForOverlay=function(logbook){
+ return (Array.isArray(logbook)?logbook:[]).map(entry=>{
+  const mode=modeOf(entry.ex,entry),unit=safeUnit(entry.durationUnit);
+  const raw=entry.isDetailed?entry.detailedSets:Array.from({length:Math.max(1,Math.min(30,parseInt(entry.sets,10)||1))},()=>({kg:entry.kg??'',rep:entry.rep??'',position:entry.position??'',duration:entry.duration??''}));
+  const rows=(Array.isArray(raw)?raw:[]).map(set=>({...set,kg:String(set.kg??''),rep:String(set.rep??''),position:String(set.position??''),duration:String(set.duration??''),done:!!set.done}));
+  return {ex:String(entry.ex||''),mode,durationUnit:unit,isDetailed:true,detailedSets:rows,restSeconds:Math.max(10,Number(entry.restSeconds)||180),note:String(entry.note||'')};
+ });
+};
+function clientForWorkout(){return appointments.find(a=>a.id===trainingAppId)?.clientName||''}
+function exerciseStatsForClient(name,client){
+ const apps=appointments.filter(a=>a.id!==trainingAppId&&norm(a.clientName)===norm(client)&&(a.logbook||[]).some(e=>norm(e.ex)===norm(name))).sort((a,b)=>`${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
+ return {count:apps.length,last:apps[0]?.date||'',entry:apps[0]?.logbook?.find(e=>norm(e.ex)===norm(name))||null};
+}
+function getPriorExercise(name){
+ const client=clientForWorkout();if(!client)return null;
+ const apps=appointments.filter(a=>a.id!==trainingAppId&&norm(a.clientName)===norm(client)&&a.logbook?.some(e=>norm(e.ex)===norm(name))).sort((a,b)=>`${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
+ return apps[0]?.logbook?.find(e=>norm(e.ex)===norm(name))||null;
+}
+// All exercises in the library are keyed by normalized exact names; no guessed spelling substitutions.
+catalog=function(){
+ const map=new Map();
+ personalExercises.filter(n=>typeof n==='string'&&norm(n)).forEach(name=>map.set(norm(name),{name,manual:true,sessions:0,clients:new Set(),last:''}));
+ appointments.forEach(a=>(Array.isArray(a.logbook)?a.logbook:[]).forEach(e=>{
+  if(!norm(e.ex))return;const key=norm(e.ex),v=map.get(key)||{name:e.ex,manual:false,sessions:0,clients:new Set(),last:''};
+  v.sessions++;v.clients.add(a.clientName);if((a.date||'')>=v.last){v.last=a.date;v.name=e.ex}map.set(key,v);
+ }));
+ return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'de'));
+};
+function smartPickerItems(){
+ const client=clientForWorkout(),query=norm($('pickerSearch').value);
+ const all=catalog().filter(item=>norm(item.name).includes(query)||[...item.clients].some(c=>norm(c).includes(query)));
+ const suggested=all.map(item=>({...item,usage:client?exerciseStatsForClient(item.name,client):{count:0,last:''}}))
+  .filter(item=>item.usage.count>0).sort((a,b)=>b.usage.count-a.usage.count||b.usage.last.localeCompare(a.usage.last));
+ const remaining=all.filter(item=>!suggested.some(s=>norm(s.name)===norm(item.name))).sort((a,b)=>b.sessions-a.sessions||a.name.localeCompare(b.name,'de'));
+ return {suggested,remaining,client};
+}
+function renderSmartItem(item,isSuggested=false){
+ const recent=item.usage?.last;
+ const desc=isSuggested?`${item.usage.count}× mit diesem Kunden · zuletzt ${niceDate(recent,{day:'2-digit',month:'2-digit'})}`:`${item.sessions||0} Trainingseinträge · ${modeNames[modeOf(item.name)]}`;
+ return `<div class="picker-option" data-name="${esc(encodeURIComponent(item.name))}"><span class="picker-icon">${esc(initials(item.name))}</span><div class="picker-option-main"><strong>${esc(item.name)}</strong><small>${esc(desc)}</small></div><button class="picker-use" type="button" data-picker="add">+ Nutzen</button></div>`;
+}
+renderPicker=function(){
+ const {suggested,remaining,client}=smartPickerItems();
+ $('pickerClientLabel').textContent=client?`Für ${client}: bekannte Übungsnamen zuerst`:'Übungen auswählen';
+ let html='';if(suggested.length)html+=`<section class="picker-section"><div class="picker-heading">Schon trainiert mit ${esc(client)}</div>${suggested.map(x=>renderSmartItem(x,true)).join('')}</section>`;
+ if(remaining.length)html+=`<section class="picker-section"><div class="picker-heading">${suggested.length?'Weitere Übungen':'Gesamte Bibliothek'}</div>${remaining.map(x=>renderSmartItem(x)).join('')}</section>`;
+ $('pickerList').innerHTML=html||'<div class="empty">Keine Übung gefunden. Du kannst einen eigenen Namen mit einer Messart anlegen.</div>';
+};
+const v10ShowPicker=showPicker;
+showPicker=function(){v10ShowPicker();renderPicker()};
+addExercise=function(name,forcedMode=null){
+ if(!String(name||'').trim())return;
+ const stored=catalog().find(e=>norm(e.name)===norm(name));
+ const actual=stored?.name||String(name).trim();
+ const previous=getPriorExercise(actual),m=correctMode(forcedMode||previous?.mode||modeOf(actual));
+ const item=previous?normalizeWorkoutForOverlay([previous])[0]:null;
+ const rows=item?.detailedSets?.length?item.detailedSets.map(s=>({...s,done:false})):[{kg:'',rep:'',position:'',duration:'',done:false},{kg:'',rep:'',position:'',duration:'',done:false}];
+ workout.push({ex:actual,mode:m,durationUnit:safeUnit(item?.durationUnit),isDetailed:true,detailedSets:rows,restSeconds:item?.restSeconds||180,note:''});
+ if(!personalExercises.some(x=>norm(x)===norm(actual)))personalExercises.push(actual);
+ metaSave(actual,m);hide('pickerModal');renderWorkout();
+};
+// New exercise editor can be used from the workout or as a library-only entry.
+let exerciseEditState={kind:'new',index:-1,from:'picker',oldName:''};
+function openExerciseEditor(kind='new',index=-1,from='picker',name=''){
+ const entry=kind==='workout'?workout[index]:null;
+ exerciseEditState={kind,index,from,oldName:name||entry?.ex||''};
+ $('exerciseEditorTitle').textContent=kind==='workout'?'Übung bearbeiten':kind==='library'?'Bibliotheksübung ändern':'Neue Übung';
+ $('exerciseEditorName').value=entry?.ex||name||($('pickerSearch')?.value.trim()||'');
+ const chosen=modeOf(entry?.ex||name,entry);
+ document.querySelectorAll('input[name="exerciseMode"]').forEach(r=>r.checked=r.value===chosen);
+ updateEditorSuggestions();show('exerciseEditorModal');
+}
+function updateEditorSuggestions(){
+ const current=$('exerciseEditorName').value.trim();
+ const suggestions=catalog().filter(x=>norm(x.name).includes(norm(current))&&norm(x.name)!==norm(current)).slice(0,4);
+ const holder=$('exerciseEditorSuggestion');
+ holder.innerHTML=`${current?'Für den Fortschritt den bisherigen Namen verwenden.':'Wähle einen eindeutigen Übungsnamen.'}${suggestions.length?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${suggestions.map(x=>`<button type="button" class="picker-manage" data-use-ex-name="${esc(encodeURIComponent(x.name))}">${esc(x.name)}</button>`).join('')}</div>`:''}`;
+}
+function saveExerciseEditor(){
+ const name=$('exerciseEditorName').value.trim();if(!name)return alert('Bitte einen Übungsnamen eingeben.');
+ const mode=correctMode(document.querySelector('input[name="exerciseMode"]:checked')?.value);
+ const state={...exerciseEditState};
+ if(state.kind==='workout'){
+  const e=workout[state.index];if(!e)return; e.ex=name;e.mode=mode;
+  if(!personalExercises.some(x=>norm(x)===norm(name)))personalExercises.push(name);
+  metaSave(name,mode);hide('exerciseEditorModal');renderWorkout();return;
+ }
+ if(state.kind==='library'){
+  // Only rename the manually curated list; do not rewrite older training history.
+  const old=state.oldName;
+  personalExercises=personalExercises.filter(x=>norm(x)!==norm(old));
+  if(!personalExercises.some(x=>norm(x)===norm(name)))personalExercises.push(name);
+  metaSave(name,mode);hide('exerciseEditorModal');persist();renderManager();renderPicker();return;
+ }
+ if(state.from==='manager'){
+  if(!personalExercises.some(x=>norm(x)===norm(name)))personalExercises.push(name);
+  metaSave(name,mode);hide('exerciseEditorModal');persist();renderManager();return;
+ }
+ metaSave(name,mode);hide('exerciseEditorModal');addExercise(name,mode);
+}
+$('exerciseEditorCancel').addEventListener('click',()=>hide('exerciseEditorModal'));
+$('exerciseEditorSave').addEventListener('click',saveExerciseEditor);
+$('exerciseEditorName').addEventListener('input',updateEditorSuggestions);
+$('exerciseEditorSuggestion').addEventListener('click',e=>{
+ const button=e.target.closest('[data-use-ex-name]');if(!button)return;
+ $('exerciseEditorName').value=decodeURIComponent(button.dataset.useExName);
+ const mode=modeOf($('exerciseEditorName').value);
+ document.querySelectorAll('input[name="exerciseMode"]').forEach(r=>r.checked=r.value===mode);
+ updateEditorSuggestions();
+});
+// Replace only the old custom add button, whose anonymous handler would have bypassed the editor.
+const oldCustom=$('customPickerBtn'),newCustom=oldCustom.cloneNode(true);
+oldCustom.replaceWith(newCustom);newCustom.addEventListener('click',()=>openExerciseEditor('new',-1,'picker'));
+// Work out modes use the card's mode chip, not a blocking prompt.
+const v10ExerciseAction=exerciseAction;
+exerciseAction=function(i,action,setIndex){
+ const e=workout[i];if(!e)return;
+ if(action==='mode'||action==='rename')return openExerciseEditor('workout',i);
+ if(action==='toggleDone'&&Number.isInteger(setIndex)&&setIndex>=0){
+  const row=getExerciseRows(e)[setIndex];if(!row)return;
+  row.done=!row.done;
+  const cell=$('trainingEntries').querySelector(`[data-ex="${i}"] [data-set="${setIndex}"]`);
+  if(cell){cell.classList.toggle('done',row.done);cell.classList.remove('v11-completed');if(row.done){cell.classList.add('v11-completed');if(!prefersReduced())cell.querySelector('.hevy-check')?.animate([{transform:'scale(.82)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:225,easing:'ease-out'})}cell.querySelector('.hevy-check')?.setAttribute('aria-pressed',String(row.done))}
+  if(row.done)startRestTimer(e.restSeconds||180);
+  updateTrainingStats();saveLiveWorkoutSession();return;
+ }
+ if(action==='addSet'){
+  const rows=getExerciseRows(e);if(rows.length>=30)return alert('Maximal 30 Sätze.');
+  const last=rows.at(-1)||{kg:'',rep:'',position:'',duration:''};rows.push({...last,done:false});renderWorkout();return;
+ }
+ return v10ExerciseAction(i,action,setIndex);
+};
+function priorRowsFor(name){const x=getPriorExercise(name);if(!x)return[];return normalizeWorkoutForOverlay([x])[0]?.detailedSets||[]}
+function durationSeconds(s,unit){const n=Number(s.duration);return Number.isFinite(n)&&n>=0?n*(safeUnit(unit)==='min'?60:1):0}
+function formatDuration(seconds){return seconds>=60?`${displayNumber(seconds/60,1)} min`:`${displayNumber(seconds,1)} s`}
+renderWorkout=function(){
+ $('trainingEntries').innerHTML=workout.map((e,i)=>{
+  const mode=modeOf(e.ex,e),prev=priorRowsFor(e.ex),rows=getExerciseRows(e),unit=safeUnit(e.durationUnit);
+  const headers=mode==='duration'?['SET','VORHERIGE','DAUER','EINHEIT','✓']:mode==='position'?['SET','VORHERIGE','POSITION','WDH','✓']:['SET','VORHERIGE','KG','WDH','✓'];
+  return `<article class="training-exercise" data-ex="${i}"><div class="training-ex-header"><div class="training-ex-main"><div class="training-ex-avatar">${esc(initials(e.ex))}</div><div class="training-ex-text"><button type="button" class="training-ex-name" data-exact="rename" data-hold-sort="1" aria-label="${esc(e.ex)} bearbeiten, lang drücken zum Sortieren">${esc(e.ex)}</button><div class="training-ex-subline"><button type="button" class="v11-ex-mode" data-exact="mode">${esc(modeNames[mode])} ▾</button><button type="button" class="training-chip" data-exact="rest"><small>◷</small> ${Math.floor((e.restSeconds||180)/60)}:${String((e.restSeconds||180)%60).padStart(2,'0')}</button><button type="button" class="training-chip" data-exact="note"><small>✎</small> ${e.note?esc(e.note):'Notiz'}</button></div></div></div><div class="training-ex-tools"><button type="button" class="training-menu" data-exact="history" aria-label="Übungshistorie öffnen">⋮</button><div class="training-util"><button type="button" class="training-sort-handle" data-exact="sort" data-hold-sort="1" aria-label="Übungen sortieren">☷</button><button type="button" data-exact="remove" aria-label="Übung entfernen">✕</button></div></div></div><div class="training-variant"><span>${rows.length} Sätze</span> <small> · ${esc(modeNames[mode])}</small></div><div class="hevy-grid-head v11-mode-head">${headers.map(h=>`<span>${h}</span>`).join('')}</div>${rows.map((r,j)=>{
+   const before=prev[j];const prevText=!before?'—':mode==='duration'?(before.duration!==''?formatDuration(durationSeconds(before, getPriorExercise(e.ex)?.durationUnit)):'—'):mode==='position'?`${esc(before.position||'–')} × ${esc(before.rep||'–')}`:`${esc(before.kg||'–')}kg × ${esc(before.rep||'–')}`;
+   const inputs=mode==='duration'?`<input class="hevy-input" data-field="duration" type="number" inputmode="decimal" step="any" min="0" value="${esc(r.duration||'')}"><div class="v11-unit-cell">${unit==='min'?'min':'sek'}</div>`:mode==='position'?`<input class="hevy-input v11-position" data-field="position" type="text" autocomplete="off" placeholder="Pos." value="${esc(r.position||'')}"><input class="hevy-input" type="number" inputmode="numeric" step="1" min="0" data-field="rep" value="${esc(r.rep||'')}">`:`<input class="hevy-input" type="number" inputmode="decimal" step="any" min="0" data-field="kg" value="${esc(r.kg||'')}"><input class="hevy-input" type="number" inputmode="numeric" step="1" min="0" data-field="rep" value="${esc(r.rep||'')}">`;
+   return `<div class="hevy-grid-row ${r.done?'done':''}" data-set="${j}"><div class="hevy-set-no">${j+1}</div><div class="hevy-prev">${prevText}</div>${inputs}<button class="hevy-check" type="button" data-exact="toggleDone" aria-label="Satz ${j+1} abschließen" aria-pressed="${!!r.done}">✓</button></div>`;
+  }).join('')}${mode==='duration'?`<div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:9px 0"><label class="flabel" style="margin:0" for="duration-unit-${i}">Zeiteinheit:</label><select class="v11-unit-picker" id="duration-unit-${i}" data-unit-ex="${i}" style="width:auto;min-width:94px"><option value="s" ${unit==='s'?'selected':''}>Sekunden</option><option value="min" ${unit==='min'?'selected':''}>Minuten</option></select></div>`:''}<button type="button" class="training-set-add" data-exact="addSet">＋ Satz hinzufügen</button></article>`;
+ }).join('')||'<div class="empty">Noch keine Übungen. Tippe auf „Übung hinzufügen“.</div>';
+ updateTrainingStats();if(trainingAppId)saveLiveWorkoutSession();
+};
+// Convert displayed durations to maintain the same physical time if the user switches units.
+$('trainingEntries').addEventListener('change',e=>{
+ const select=e.target.closest('[data-unit-ex]');if(!select)return;
+ const ex=workout[Number(select.dataset.unitEx)];if(!ex)return;
+ const old=safeUnit(ex.durationUnit),next=safeUnit(select.value);if(old===next)return;
+ getExerciseRows(ex).forEach(s=>{if(s.duration!==''&&Number.isFinite(Number(s.duration))){const seconds=Number(s.duration)*(old==='min'?60:1);s.duration=String(Number((seconds/(next==='min'?60:1)).toFixed(3)))}});
+ ex.durationUnit=next;renderWorkout();
+});
+// Do not lose input focus/scroll when checking a set; existing input delegation handles all typed fields.
+saveTraining=function(){
+ const a=appointments.find(x=>x.id===trainingAppId);if(!a)return;
+ const out=[];
+ for(const e of workout){
+  if(!e.ex.trim())continue;const mode=modeOf(e.ex,e),rows=getExerciseRows(e);
+  for(const s of rows){
+   if(s.kg!==''&&invalidWeight(s.kg))return alert('Gewicht ungültig.');
+   if(s.rep!==''&&invalidReps(s.rep))return alert('Wiederholungen müssen ganze Zahlen sein.');
+   if(s.duration!==''&&(!Number.isFinite(Number(s.duration))||Number(s.duration)<0))return alert('Bitte eine gültige Dauer eingeben.');
+  }
+  out.push({ex:e.ex.trim(),mode,isDetailed:true,kg:'',rep:'',sets:'',durationUnit:safeUnit(e.durationUnit),restSeconds:Number(e.restSeconds)||180,note:String(e.note||''),detailedSets:rows.map(s=>({kg:String(s.kg??''),rep:String(s.rep??''),position:String(s.position??''),duration:String(s.duration??''),done:!!s.done}))});
+ }
+ const original=a.logbook;a.logbook=out;
+ if(!persist()){a.logbook=original;return}
+ originalWorkout=JSON.stringify(workout);resetLiveWorkoutSession();
+};
+// Progress history uses only the chosen measurement, and keeps the selected client filter.
+function metricRecords(name,client){
+ const arr=[];appointments.forEach(a=>{if(client&&norm(a.clientName)!==norm(client))return;(a.logbook||[]).forEach(e=>{
+  if(norm(e.ex)!==norm(name))return;const raw=normalizeWorkoutForOverlay([e])[0];arr.push({date:a.date,time:a.time,client:a.clientName,mode:modeOf(name,e),unit:safeUnit(e.durationUnit),sets:raw.detailedSets});
+ })});return arr.sort((a,b)=>`${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
+}
+function metricChart(records,mode){
+ const data=[...records].reverse().map(r=>({label:niceDate(r.date,{day:'2-digit',month:'2-digit'}),value:Math.max(0,...r.sets.map(s=>mode==='duration'?durationSeconds(s,r.unit):mode==='position'?Number(s.rep)||0:Number(s.kg)||0))}));
+ if(data.length<2)return '<div class="empty">Ab zwei Trainingseinträgen erscheint die Fortschrittskurve.</div>';
+ const width=330,height=156,x0=22,y0=20,w=286,h=107;
+ const min=0,max=Math.max(...data.map(x=>x.value),1);
+ const points=data.map((p,i)=>({...p,x:x0+(data.length===1?0:i*w/(data.length-1)),y:y0+h-h*p.value/max}));
+ const path=points.map(p=>`${p.x},${p.y}`).join(' ');
+ return `<svg class="v11-history-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Verlauf der besten ${mode==='duration'?'Dauer':mode==='position'?'Wiederholungen':'Gewichte'}"><line x1="22" y1="127" x2="308" y2="127" stroke="#D4CECA"/><polyline points="${path}" fill="none" stroke="#00A89E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${points.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="#6B4A33"/><text x="${p.x}" y="${Math.max(11,p.y-9)}" font-size="10" fill="#604530" text-anchor="middle">${displayNumber(p.value)}</text>${i===0||i===points.length-1?`<text x="${p.x}" y="148" font-size="10" fill="#8A817B" text-anchor="middle">${p.label}</text>`:''}`).join('')}</svg>`;
+}
+renderHistory=function(){
+ const all=metricRecords(historyName,''),filtered=metricRecords(historyName,historyFilter),clients=[...new Set(all.map(x=>x.client))];
+ const chosenMode=correctMode(filtered[0]?.mode||all[0]?.mode||modeOf(historyName));
+ const records=filtered.filter(r=>r.mode===chosenMode);
+ const best=Math.max(0,...records.flatMap(r=>r.sets.map(s=>chosenMode==='duration'?durationSeconds(s,r.unit):chosenMode==='position'?Number(s.rep)||0:Number(s.kg)||0)));
+ const kpi=chosenMode==='duration'?formatDuration(best):chosenMode==='position'?`${displayNumber(best,0)} Wdh.`:`${displayNumber(best)} kg`;
+ const bestOneRM=chosenMode==='weight'?Math.max(0,...records.flatMap(r=>r.sets.map(set=>{const kg=Number(set.kg),rep=Number(set.rep);return kg>0&&rep>0?kg*(1+rep/30):0}))):0;
+ const extraKpi=chosenMode==='weight'?`<div class="card" style="margin-bottom:13px"><div class="sub">Bestes geschätztes 1RM</div><strong style="font-size:22px">${bestOneRM?displayNumber(bestOneRM)+' kg':'–'}</strong></div>`:'';
+ const recordItems=records.map(r=>`<div class="card" style="margin-bottom:9px"><strong>${niceDate(r.date)} · ${esc(r.client)}</strong><div class="spark">${esc(r.time)} Uhr</div><div style="margin-top:8px">${r.sets.map((s,i)=>`<span class="pill">${i+1}. ${chosenMode==='duration'?formatDuration(durationSeconds(s,r.unit)):chosenMode==='position'?`${esc(s.position||'–')} × ${esc(s.rep||'–')} Wdh.`:`${esc(s.kg||'–')} kg × ${esc(s.rep||'–')}`}</span>`).join('')}</div></div>`).join('');
+ $('historyContent').innerHTML=`<div class="card"><label class="flabel">Kunde</label><select class="field" id="historyClient"><option value="">Alle Kunden</option>${clients.map(c=>`<option value="${esc(c)}" ${historyFilter===c?'selected':''}>${esc(c)}</option>`).join('')}</select><p class="hint" style="margin:8px 0 0">Auswertung: ${esc(modeNames[chosenMode])}</p></div><div class="kpi" style="margin:13px 0"><div class="card"><div class="sub">Trainingseinträge</div><strong style="font-size:23px">${records.length}</strong></div><div class="card"><div class="sub">${chosenMode==='duration'?'Längste Dauer':chosenMode==='position'?'Meiste Wdh.':'Höchstes Gewicht'}</div><strong style="font-size:22px">${best?kpi:'–'}</strong></div></div>${extraKpi}<div class="card"><h3>Fortschritt</h3>${metricChart(records,chosenMode)}<p class="hint">${chosenMode==='position'?'Wiederholungen nach Training; Griffpositionen können sich unterscheiden.':'Beste Leistung je Training.'}</p></div><div class="section-head"><h2>Trainingshistorie</h2></div>${recordItems||'<div class="empty">Keine passenden Einträge für diese Messart.</div>'}`;
+};
+// Library management opens from the picker or the existing settings menu; the bottom nav stays 2-tab.
+function renderManager(){
+ const query=norm($('managerSearch').value),client=norm($('managerClientFilter').value);
+ const entries=catalog().filter(x=>norm(x.name).includes(query)&&(!client||[...x.clients].some(c=>norm(c)===client)));
+ const groups=new Map();entries.forEach(x=>{const key=modeOf(x.name);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x)});
+ $('managerItems').innerHTML=['weight','duration','position'].map(mode=>{
+  const a=groups.get(mode)||[];if(!a.length)return'';
+  return `<section class="v11-library-group"><h3>${modeNames[mode]} <span class="v11-measure-badge">${a.length}</span></h3>${a.map(e=>`<div class="v11-library-row" data-mname="${esc(encodeURIComponent(e.name))}"><span class="picker-icon">${esc(initials(e.name))}</span><div style="min-width:0;flex:1"><strong>${esc(e.name)}</strong><small>${e.sessions} Einträge · ${e.clients.size} Kunde(n)</small></div><div class="v11-lib-actions">${trainingAppId?'<button type="button" class="primary" data-manager="use">+ Nutzen</button>':''}<button type="button" data-manager="edit">Ändern</button><button type="button" data-manager="history">Verlauf</button></div></div>`).join('')}</section>`;
+ }).join('')||'<div class="empty">Keine Übungen gefunden.</div>';
+}
+function openLibraryManager(){
+ const names=[...new Set(appointments.map(a=>a.clientName).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+ const filter=$('managerClientFilter');const old=filter.value;
+ filter.innerHTML='<option value="">Alle Kunden</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ filter.value=names.includes(old)?old:'';
+ $('managerSearch').value='';renderManager();show('libraryManagerModal');
+}
+$('openLibraryManagerBtn').addEventListener('click',openLibraryManager);
+$('libraryFromSettingsBtn').addEventListener('click',openLibraryManager);
+$('closeLibraryManager').addEventListener('click',()=>hide('libraryManagerModal'));
+$('newLibraryExerciseBtn').addEventListener('click',()=>openExerciseEditor('new',-1,'manager',''));
+$('managerSearch').addEventListener('input',renderManager);
+$('managerClientFilter').addEventListener('change',renderManager);
+$('managerItems').addEventListener('click',e=>{
+ const b=e.target.closest('[data-manager]'),row=b?.closest('[data-mname]');if(!b||!row)return;
+ const name=decodeURIComponent(row.dataset.mname);
+ if(b.dataset.manager==='use'){hide('libraryManagerModal');addExercise(name);return}
+ if(b.dataset.manager==='edit'){openExerciseEditor('library',-1,'manager',name);return}
+ if(b.dataset.manager==='history'){showHistory(name);return}
+});
+// The hidden legacy library view remains compatible, but editing in V11 takes place in the manager.
+libraryEdit=function(name=null){openExerciseEditor(name?'library':'new',-1,'manager',name||'')};
+renderLibrary=function(){const el=$('libraryItems');if(!el)return;const q=norm($('librarySearch').value),items=catalog().filter(x=>norm(x.name).includes(q));$('libraryCount').textContent=`${items.length} Übungen`;el.innerHTML=items.map(e=>`<div class="library-item" data-name="${esc(encodeURIComponent(e.name))}"><div class="grow"><button class="link" data-lib="history">${esc(e.name)}</button><div class="spark">${esc(modeNames[modeOf(e.name)])} · ${e.sessions} Einträge</div></div><button class="btn secondary small" data-lib="edit">Ändern</button></div>`).join('')||'<div class="empty">Keine Übungen vorhanden</div>'};
+// Motion: a compact progress ring mirrors the running countdown.
+const v10SyncRestUi=syncRestUi;
+syncRestUi=function(){v10SyncRestUi();const ring=document.querySelector('.timer-ring');if(ring)ring.style.setProperty('--timer-progress',`${restTimer.mode==='countdown'?restProgressPct():100}%`)};
+// Motion: finance totals count up only when changed; never change stored numbers.
+const financialTween=new Map();
+function tweenMoney(id){
+ const el=$(id);if(!el)return;
+ const target=(id==='calAmount'||id==='billAmount')?openTotal().reduce((s,a)=>s+(Number(a.earnings)||0),0):0;
+ const previous=el.dataset.v11Amount!==undefined?Number(el.dataset.v11Amount):0;
+ el.dataset.v11Amount=String(target);
+ if(previous===target||target<previous||prefersReduced()){el.textContent=cash(target);return}
+ if(financialTween.has(id))cancelAnimationFrame(financialTween.get(id));
+ const started=performance.now(),duration=560;
+ function frame(now){const t=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-t,3);el.textContent=cash(previous+(target-previous)*ease);if(t<1)financialTween.set(id,requestAnimationFrame(frame));else{el.textContent=cash(target);financialTween.delete(id)}}
+ financialTween.set(id,requestAnimationFrame(frame));
+}
+const oldRenderCalendarV11=renderCalendar;
+renderCalendar=function(smooth=false){oldRenderCalendarV11(smooth);tweenMoney('calAmount')};
+const oldRenderBillingV11=renderBilling;
+renderBilling=function(){oldRenderBillingV11();tweenMoney('billAmount')};
+// iOS-friendly Mini-Player: animated transition without preventing normal scrolling.
+const v10Minimize=leaveTraining;
+let closingWorkout=false;
+leaveTraining=function(){
+ if(closingWorkout||!trainingAppId)return;
+ if(prefersReduced())return v10Minimize();
+ const sheet=document.querySelector('#trainingModal .training-sheet');
+ if(!sheet?.animate)return v10Minimize();
+ closingWorkout=true;
+ const anim=sheet.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:.4,transform:'translateY(24px) scale(.96)'}],{duration:195,easing:'ease-in',fill:'forwards'});
+ anim.finished.catch(()=>{}).then(()=>{v10Minimize();anim.cancel();closingWorkout=false});
+};
+const v10Resume=resumeLiveWorkout;
+resumeLiveWorkout=function(){
+ v10Resume();const sheet=document.querySelector('#trainingModal .training-sheet');
+ if(!prefersReduced()&&sheet?.animate)sheet.animate([{opacity:.55,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});
+};
+// Sort list reorders use FLIP on siblings; moving a drag handle is the only gesture that locks touch panning.
+// This helper is called inside the existing pointer move handler without adding global touch listeners.
+function animateReorderShift(before){
+ if(prefersReduced())return;
+ reorderRows().forEach(row=>{
+  const was=before.get(row);if(!was)return;
+  const is=row.getBoundingClientRect();const dy=was.top-is.top;
+  if(Math.abs(dy)>1&&row.animate)row.animate([{transform:`translateY(${dy}px)`},{transform:'translateY(0)'}],{duration:175,easing:'cubic-bezier(.2,.8,.2,1)'});
+ });
+}
+
+
+
+/* ===== PT Studio V12: performance, interactive motion and gestures ===== */
+const v12ModalIds=new Set(['appointmentModal','pickerModal','historyModal','templateModal','breakdownModal','transferModal','libraryManagerModal','exerciseEditorModal','libraryEditModal','restTimerModal']);
+const v12ModalTimers=new Map();
+const v12BaseShow=show, v12BaseHide=hide;
+for(const modalId of v12ModalIds){$(modalId)?.classList.add('v12-sheet-on')}
+show=function(id){
+ const el=$(id);if(!el)return;
+ if(v12ModalTimers.has(id)){clearTimeout(v12ModalTimers.get(id));v12ModalTimers.delete(id)}
+ el.classList.remove('v12-closing');el.style.pointerEvents='';v12BaseShow(id);
+};
+hide=function(id){
+ const el=$(id);if(!el)return;
+ if(!v12ModalIds.has(id)||prefersReduced()||!el.classList.contains('active')){
+  if(v12ModalTimers.has(id)){clearTimeout(v12ModalTimers.get(id));v12ModalTimers.delete(id)}
+  el.classList.remove('v12-closing');el.style.pointerEvents='';v12BaseHide(id);return;
+ }
+ el.classList.add('v12-closing');el.style.pointerEvents='none';
+ if(v12ModalTimers.has(id))clearTimeout(v12ModalTimers.get(id));
+ v12ModalTimers.set(id,setTimeout(()=>{el.classList.remove('v12-closing');el.style.pointerEvents='';v12BaseHide(id);v12ModalTimers.delete(id)},165));
+};
+// Drag only from the sheet heading, not its scrollable content or controls.
+for(const modalId of v12ModalIds){
+ const el=$(modalId),sheet=el?.querySelector(':scope > .sheet'),head=sheet?.querySelector('.sheethead');
+ if(!head)continue;let active=null;
+ head.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,input,textarea,select,a')||e.button>0)return;
+  active={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY};
+ },{passive:true});
+ head.addEventListener('pointermove',e=>{
+  if(!active||active.id!==e.pointerId)return;
+  if(Math.abs(e.clientX-active.x)>30){active=null;return}
+  active.lastY=e.clientY;
+  const dy=Math.max(0,e.clientY-active.y);
+  if(dy>8&&dy<180)sheet.style.transform=`translate3d(0,${dy*.6}px,0)`;
+ },{passive:true});
+ function end(e){
+  if(!active||e.pointerId!==active.id)return;
+  const dy=active.lastY-active.y;active=null;
+  sheet.style.transform='';
+  if(dy>80)hide(modalId);
+ }
+ head.addEventListener('pointerup',end,{passive:true});
+ head.addEventListener('pointercancel',()=>{active=null;sheet.style.transform=''}, {passive:true});
+}
+// Do not block touch scrolling. Only native horizontal tab/date interactions get directional logic.
+let v12TabBusy=false;
+const v12TabBar=document.querySelector('.nav-inner.nav-two-tabs');
+function navigateV12(target){
+ if(!['calendar','billing'].includes(target))return;
+ const current=document.querySelector('.view.active');
+ if(current?.id===target||v12TabBusy)return;
+ const incoming=$(target);if(!incoming)return;
+ const finish=()=>{
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v===incoming));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===target));
+  v12TabBar?.classList.toggle('v12-billing',target==='billing');
+  incoming.classList.add('v12-enter');
+  if(!prefersReduced())setTimeout(()=>incoming.classList.remove('v12-enter'),260);
+  else incoming.classList.remove('v12-enter');
+  render();v12TabBusy=false;
+ };
+ if(!current||prefersReduced()||!current.animate){finish();return}
+ v12TabBusy=true;
+ const anim=current.animate([{opacity:1,transform:'translateX(0)'},{opacity:.5,transform:`translateX(${target==='billing'?'-9':'9'}px)`}],{duration:110,easing:'ease-in'});
+ anim.finished.then(finish).catch(()=>{finish()});
+}
+v12TabBar?.classList.toggle('v12-billing',!!document.querySelector('.tab[data-tab="billing"].active'));
+document.querySelector('.nav').addEventListener('click',e=>{
+ const tab=e.target.closest('.tab[data-tab]');if(!tab)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();navigateV12(tab.dataset.tab);
+},true);
+// Calendar days are reused within a sliding 35-day window, avoiding 35 DOM replacements per swipe.
+let v12DayRangeStart='',v12Dots='',v12CalendarShown='';
+function v12RenderCalendar(smooth=false){
+ const open=openTotal();
+ $('calAmount').textContent=cash(open.reduce((s,a)=>s+(Number(a.earnings)||0),0));
+ $('calCount').textContent=`${open.length} abgeschlossene Stunden`;
+ $('monthLabel').textContent=niceDate(selectedDate,{month:'long',year:'numeric'});
+ $('jumpDate').value=selectedDate;
+ $('dayLabel').textContent=niceDate(selectedDate,{weekday:'short',day:'numeric',month:'short'});
+ const strip=$('days'), dates=new Set(appointments.map(a=>a.date));
+ const all=[...dates].sort().join('|');
+ const sDate=dateObj(selectedDate);
+ let first=v12DayRangeStart?dateObj(v12DayRangeStart):null;
+ let last=first?new Date(first):null;if(last)last.setDate(last.getDate()+34);
+ const outside=!first||sDate<first||sDate>last;
+ if(outside){
+  first=new Date(sDate);first.setDate(first.getDate()-14);v12DayRangeStart=localDate(first);
+  let items='';
+  for(let i=0;i<35;i++){
+   const day=new Date(first);day.setDate(first.getDate()+i);const iso=localDate(day);
+   items+=`<button class="day" type="button" data-day="${iso}" aria-pressed="false" aria-label="${esc(niceDate(iso,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}"><small>${esc(niceDate(iso,{weekday:'short'}).replace('.','').toUpperCase())}</small><b>${day.getDate()}</b><span style="height:5px">${dates.has(iso)?'<span class="dot" style="display:block"></span>':''}</span></button>`;
+  }
+  strip.innerHTML=items;v12Dots=all;
+ }else if(all!==v12Dots){
+  strip.querySelectorAll('.day').forEach(button=>{
+   const has=dates.has(button.dataset.day),holder=button.lastElementChild;
+   if(holder)holder.innerHTML=has?'<span class="dot" style="display:block"></span>':'';
+  });
+  v12Dots=all;
+ }
+ strip.querySelector('.day.active')?.classList.remove('active');
+ strip.querySelectorAll('[aria-pressed="true"]').forEach(el=>el.setAttribute('aria-pressed','false'));
+ const current=strip.querySelector(`[data-day="${selectedDate}"]`);
+ if(current){current.classList.add('active');current.setAttribute('aria-pressed','true')}
+ if(v12CalendarShown!==selectedDate){
+  const list=$('appointments');
+  const todays=appointments.filter(a=>a.date===selectedDate).sort((a,b)=>String(a.time).localeCompare(String(b.time)));
+  const content=todays.length?todays.map(a=>`<article class="card ap-card" data-id="${esc(a.id)}"><div class="avatar">${esc(a.clientName.slice(0,2).toUpperCase())}</div><div class="grow"><div class="tiny sub">${esc(a.time)} Uhr · ${cash(a.earnings)}</div><h3>${esc(a.clientName)}</h3><div class="row" style="gap:10px;flex-wrap:wrap"><button class="link" data-act="train">Training öffnen ↗</button></div></div><button class="status ${a.completed?'done':''}" data-act="done">${a.billed?'Abgerechnet':a.completed?'Erledigt ✓':'Offen'}</button></article>`).join(''):'<div class="empty">Keine Termine an diesem Tag.</div>';
+  list.innerHTML=content;v12CalendarShown=selectedDate;
+  if(!prefersReduced()&&list.animate)list.animate([{opacity:.55,transform:'translateX(10px)'},{opacity:1,transform:'translateX(0)'}],{duration:205,easing:'cubic-bezier(.22,1,.36,1)'});
+ }else {
+  // Appointment contents can change while the date stays the same (save/complete/delete).
+  const todays=appointments.filter(a=>a.date===selectedDate).sort((a,b)=>String(a.time).localeCompare(String(b.time)));
+  const marker=todays.map(a=>`${a.id}:${a.clientName}:${a.time}:${a.earnings}:${a.completed}:${a.billed}`).join('|');
+  if(marker!==$('appointments').dataset.v12Marker){v12CalendarShown='';v12RenderCalendar(smooth);return}
+ }
+ $('appointments').dataset.v12Marker=appointments.filter(a=>a.date===selectedDate).map(a=>`${a.id}:${a.clientName}:${a.time}:${a.earnings}:${a.completed}:${a.billed}`).join('|');
+ focusSelectedDay(smooth&&!outside);
+}
+// Horizontal swipe only on appointment area; vertical swipes remain completely native.
+(function enableDateSwipe(){
+ const list=$('appointments');let start=null;
+ list.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){start=null;return}
+  start={x:e.touches[0].clientX,y:e.touches[0].clientY,at:Date.now()};
+ },{passive:true});
+ list.addEventListener('touchend',e=>{
+  if(!start||!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;
+  start=null;
+  if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.6||Math.abs(dy)>58)return;
+  const date=dateObj(selectedDate);date.setDate(date.getDate()+(dx<0?1:-1));setCalendarDate(localDate(date));
+ },{passive:true});
+ list.addEventListener('touchcancel',()=>{start=null},{passive:true});
+ list.addEventListener('keydown',e=>{if(e.target.closest('input,button,textarea,select'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const d=dateObj(selectedDate);d.setDate(d.getDate()+(e.key==='ArrowRight'?1:-1));setCalendarDate(localDate(d))}});
+})();
+// Autosave only after a short typing pause. pagehide and minimizing still force an immediate write.
+let v12AutosaveTimer=null,v12StatsFrame=0;
+function scheduleLiveWorkoutAutosave(){
+ if(!trainingAppId)return;
+ if(v12AutosaveTimer)clearTimeout(v12AutosaveTimer);
+ v12AutosaveTimer=setTimeout(()=>{v12AutosaveTimer=null;saveLiveWorkoutSession()},220);
+ if(!v12StatsFrame){v12StatsFrame=requestAnimationFrame(()=>{v12StatsFrame=0;updateTrainingStats()})}
+}
+const v12OriginalSaveLive=saveLiveWorkoutSession;
+saveLiveWorkoutSession=function(){if(v12AutosaveTimer){clearTimeout(v12AutosaveTimer);v12AutosaveTimer=null}return v12OriginalSaveLive()};
+// Stable, cached picker: exact customer-aware names are calculated once per opening.
+let v12PickerCache=null;
+function rebuildV12Picker(){
+ const client=clientForWorkout(),list=catalog();
+ const previous=new Map();
+ appointments.forEach(a=>{
+  if(a.id===trainingAppId||norm(a.clientName)!==norm(client))return;
+  (a.logbook||[]).forEach(e=>{
+   const k=norm(e.ex);if(!k)return;
+   let v=previous.get(k);if(!v){v={count:0,last:''};previous.set(k,v)}
+   v.count++;if(a.date>v.last)v.last=a.date;
+  });
+ });
+ const used=[],all=[];
+ for(const item of list){const usage=previous.get(norm(item.name));const row={...item,usage,lookup:norm(item.name)+' '+[...item.clients].map(norm).join(' ')};
+  if(usage?.count)used.push(row);else all.push(row);
+ }
+ used.sort((a,b)=>b.usage.count-a.usage.count||b.usage.last.localeCompare(a.usage.last));
+ all.sort((a,b)=>b.sessions-a.sessions||a.name.localeCompare(b.name,'de'));
+ v12PickerCache={client,used,all,rows:[]};
+ $('pickerClientLabel').textContent=client?`Für ${client}: bekannte Übungsnamen zuerst`:'Übungen auswählen';
+ let html='';
+ if(used.length)html+=`<section class="picker-section" data-v12-group="used"><div class="picker-heading">Schon trainiert mit ${esc(client)}</div>${used.map(x=>renderSmartItem(x,true)).join('')}</section>`;
+ if(all.length)html+=`<section class="picker-section" data-v12-group="all"><div class="picker-heading">${used.length?'Weitere Übungen':'Gesamte Bibliothek'}</div>${all.map(x=>renderSmartItem(x)).join('')}</section>`;
+ html+='<div class="empty v12-picker-empty" hidden>Keine passende Übung gefunden. Unten kannst du eine eigene anlegen.</div>';
+ $('pickerList').innerHTML=html;
+ const lookups=new Map([...used,...all].map(item=>[norm(item.name),item.lookup]));
+ $('pickerList').querySelectorAll('.picker-option').forEach(el=>{const key=norm(decodeURIComponent(el.dataset.name));el.dataset.v12Search=lookups.get(key)||key});
+ v12PickerCache.rows=[...$('pickerList').querySelectorAll('.picker-option')];
+}
+renderPicker=function(){
+ if(!v12PickerCache||v12PickerCache.client!==clientForWorkout())rebuildV12Picker();
+ const query=norm($('pickerSearch').value);let visible=0;
+ for(const row of v12PickerCache.rows){const show=!query||row.dataset.v12Search.includes(query);row.hidden=!show;if(show)visible++}
+ $('pickerList').querySelectorAll('.picker-section').forEach(section=>{section.hidden=![...section.querySelectorAll('.picker-option')].some(row=>!row.hidden)});
+ $('pickerList').querySelector('.v12-picker-empty').hidden=visible>0;
+};
+const v12OldShowPicker=showPicker;
+showPicker=function(){v12PickerCache=null;v12OldShowPicker()};
+// Invalidate list only when a catalog mutation occurs, never per keystroke.
+const v12OldPersist=persist;
+persist=function(){const result=v12OldPersist();if(result)v12PickerCache=null;return result};
+const v12OldAddExercise=addExercise;
+addExercise=function(name,mode){v12OldAddExercise(name,mode);v12PickerCache=null;showToast('Übung hinzugefügt')};
+// Local set insertion keeps other DOM nodes/keyboard focus/scroll position intact.
+function appendWorkoutSetV12(i){
+ const ex=workout[i];if(!ex)return;
+ const rows=getExerciseRows(ex);if(rows.length>=30){showToast('Maximal 30 Sätze');return}
+ const last=rows.at(-1)||{kg:'',rep:'',position:'',duration:'',done:false};
+ const row={...last,done:false};rows.push(row);
+ const mode=modeOf(ex.ex,ex),unit=safeUnit(ex.durationUnit),j=rows.length-1;
+ const previous=priorRowsFor(ex.ex)[j],oldEntry=getPriorExercise(ex.ex);
+ const previousText=!previous?'—':mode==='duration'?(previous.duration!==''?formatDuration(durationSeconds(previous,oldEntry?.durationUnit)):'—'):mode==='position'?`${esc(previous.position||'–')} × ${esc(previous.rep||'–')}`:`${esc(previous.kg||'–')}kg × ${esc(previous.rep||'–')}`;
+ const fields=mode==='duration'?`<input class="hevy-input" data-field="duration" type="number" inputmode="decimal" step="any" min="0" value="${esc(row.duration||'')}"><div class="v11-unit-cell">${unit==='min'?'min':'sek'}</div>`:mode==='position'?`<input class="hevy-input v11-position" data-field="position" type="text" autocomplete="off" placeholder="Pos." value="${esc(row.position||'')}"><input class="hevy-input" type="number" inputmode="numeric" step="1" min="0" data-field="rep" value="${esc(row.rep||'')}">`:`<input class="hevy-input" type="number" inputmode="decimal" step="any" min="0" data-field="kg" value="${esc(row.kg||'')}"><input class="hevy-input" type="number" inputmode="numeric" step="1" min="0" data-field="rep" value="${esc(row.rep||'')}">`;
+ const markup=`<div class="hevy-grid-row v12-set-enter" data-set="${j}"><div class="hevy-set-no">${j+1}</div><div class="hevy-prev">${previousText}</div>${fields}<button class="hevy-check" type="button" data-exact="toggleDone" aria-label="Satz ${j+1} abschließen" aria-pressed="false">✓</button></div>`;
+ const card=$('trainingEntries').querySelector(`[data-ex="${i}"]`);
+ if(!card){renderWorkout();return}
+ const addition=card.querySelector('.training-set-add');addition.insertAdjacentHTML('beforebegin',markup);
+ const count=card.querySelector('.training-variant > span');if(count)count.textContent=`${rows.length} Sätze`;
+ saveLiveWorkoutSession();updateTrainingStats();
+}
+const v12OriginalExerciseAction=exerciseAction;
+exerciseAction=function(i,action,setIndex){if(action==='addSet')return appendWorkoutSetV12(i);return v12OriginalExerciseAction(i,action,setIndex)};
+// One compact toast instance; confirmation dialogs for deletions/invoices are intentionally retained.
+let v12ToastTimer=null;
+function showToast(message){
+ let toast=$('v12Toast');
+ if(!toast){toast=document.createElement('div');toast.id='v12Toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast)}
+ toast.classList.remove('v12-leave');toast.textContent=`✓  ${message}`;
+ if(v12ToastTimer)clearTimeout(v12ToastTimer);
+ v12ToastTimer=setTimeout(()=>{toast.classList.add('v12-leave');setTimeout(()=>{if(toast.isConnected&&toast.classList.contains('v12-leave'))toast.remove()},180)},1900);
+}
+const v12OldSaveAppointment=saveAppointment;
+saveAppointment=function(){const wasOpen=$('appointmentModal').classList.contains('active');v12OldSaveAppointment();if(wasOpen&&$('appointmentModal').classList.contains('v12-closing'))showToast('Termin gespeichert')};
+const v12OldSaveTraining=saveTraining;
+saveTraining=function(){const active=trainingAppId;v12OldSaveTraining();if(active&&!trainingAppId)showToast('Training gespeichert')};
+const v12OldCreateInvoice=createInvoice;
+createInvoice=function(){const before=invoices.length;v12OldCreateInvoice();if(invoices.length>before)showToast('Abrechnung erstellt')};
+// Progression chart: tap/keyboard to inspect a session, switch metrics without network calls.
+let v12ChartMetric='top';
+function chartValueV12(r,mode,metric){
+ const rows=r.sets||[];
+ if(mode==='duration')return Math.max(0,...rows.map(s=>durationSeconds(s,r.unit)));
+ if(mode==='position')return Math.max(0,...rows.map(s=>Number(s.rep)||0));
+ if(metric==='volume')return rows.reduce((acc,s)=>acc+(Number(s.kg)||0)*(Number(s.rep)||0),0);
+ if(metric==='orm')return Math.max(0,...rows.map(s=>{const kg=Number(s.kg)||0,rep=Number(s.rep)||0;return kg>0&&rep>0?kg*(1+rep/30):0}));
+ return Math.max(0,...rows.map(s=>Number(s.kg)||0));
+}
+function chartValLabelV12(value,mode,metric){return mode==='duration'?formatDuration(value):mode==='position'?`${displayNumber(value,0)} Wdh.`:`${displayNumber(value,metric==='volume'?0:1)} kg${metric==='orm'?' (1RM)':''}`}
+metricChart=function(records,mode){
+ const metric=mode==='weight'?v12ChartMetric:'top';
+ const data=[...records].reverse().map(r=>({date:r.date,label:niceDate(r.date,{day:'2-digit',month:'2-digit',year:'numeric'}),value:chartValueV12(r,mode,metric),detail:mode==='position'?(r.sets.find(s=>(Number(s.rep)||0)===chartValueV12(r,mode,metric))?.position||''):''}));
+ if(data.length<2)return '<div class="empty">Ab zwei Trainingseinträgen erscheint die Fortschrittskurve.</div>';
+ const plotWidth=350,left=31,right=16,top=15,bottom=37,height=172,plotHeight=height-top-bottom;
+ const vals=data.map(x=>x.value),lo=Math.min(0,...vals),hi=Math.max(1,...vals);
+ const points=data.map((point,i)=>({...point,x:left+(i/(data.length-1))*(plotWidth-left-right),y:top+plotHeight-(point.value-lo)/(hi-lo)*plotHeight}));
+ const path=points.map(p=>`${p.x},${p.y}`).join(' '),idx=points.length-1,latest=points[idx];
+ const buttons=mode==='weight'?`<div class="v12-chart-tools"><button type="button" class="v12-chart-metric ${metric==='top'?'active':''}" data-v12-metric="top">Gewicht</button><button type="button" class="v12-chart-metric ${metric==='volume'?'active':''}" data-v12-metric="volume">Volumen</button><button type="button" class="v12-chart-metric ${metric==='orm'?'active':''}" data-v12-metric="orm">1RM</button></div>`:'';
+ const dots=points.map((p,i)=>`<g class="v12-hit ${i===idx?'is-selected':''}" data-pt-idx="${i}" tabindex="0" role="button" aria-label="${esc(p.label)}: ${esc(chartValLabelV12(p.value,mode,metric))}"><circle cx="${p.x}" cy="${p.y}" r="16" fill="transparent"/><circle class="v12-chart-dot" cx="${p.x}" cy="${p.y}" r="4.5" fill="#6B4A33" stroke="#F9F8F6" stroke-width="2"/></g>`).join('');
+ const ticks=`<text x="${left}" y="${height-7}" font-size="10" fill="#81776F">${esc(data[0].label.slice(0,5))}</text><text x="${plotWidth-right}" y="${height-7}" font-size="10" fill="#81776F" text-anchor="end">${esc(latest.label.slice(0,5))}</text>`;
+ return `<div class="v12-chart" data-mode="${mode}" data-metric="${metric}" data-points="${esc(JSON.stringify(points.map(p=>({date:p.label,value:chartValLabelV12(p.value,mode,metric),detail:p.detail}))))}">${buttons}<div class="v12-chart-plot"><svg class="v12-chart-svg" viewBox="0 0 ${plotWidth} ${height}" role="group" aria-label="Interaktiver Trainingsverlauf"><line x1="${left}" y1="${top+plotHeight}" x2="${plotWidth-right}" y2="${top+plotHeight}" stroke="#E3DCD6"/><line x1="${left}" y1="${top+plotHeight/2}" x2="${plotWidth-right}" y2="${top+plotHeight/2}" stroke="#E3DCD6" stroke-dasharray="3 5"/><polyline pathLength="1" class="v12-line" points="${path}"/>${dots}${ticks}</svg><div class="v12-chart-info"><div><small>Ausgewähltes Training</small><strong class="v12-chart-date">${esc(latest.label)}</strong></div><div style="text-align:right"><small>Leistung</small><strong class="v12-chart-value">${esc(chartValLabelV12(latest.value,mode,metric))}${latest.detail?' · '+esc(latest.detail):''}</strong></div></div></div><div class="v12-chart-hint">Punkt berühren, um das Training anzusehen.</div></div>`;
+};
+$('historyContent').addEventListener('click',e=>{
+ const button=e.target.closest('[data-v12-metric]');
+ if(button){v12ChartMetric=button.dataset.v12Metric;renderHistory();return}
+ const point=e.target.closest('[data-pt-idx]');if(point)selectV12ChartPoint(point);
+});
+$('historyContent').addEventListener('keydown',e=>{
+ const point=e.target.closest('[data-pt-idx]');if(point&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectV12ChartPoint(point)}
+});
+function selectV12ChartPoint(el){
+ const chart=el.closest('.v12-chart');if(!chart)return;
+ let points;try{points=JSON.parse(chart.dataset.points||'[]')}catch{return}
+ const data=points[Number(el.dataset.ptIdx)];if(!data)return;
+ chart.querySelectorAll('[data-pt-idx]').forEach(p=>p.classList.toggle('is-selected',p===el));
+ chart.querySelector('.v12-chart-date').textContent=data.date;
+ chart.querySelector('.v12-chart-value').textContent=data.value+(data.detail?' · '+data.detail:'');
+}
 
 // Persist seconds while Safari throttles the page; wall-clock timestamps ensure correct recovery.
 window.addEventListener('pagehide',()=>saveLiveWorkoutSession());
